@@ -1,154 +1,259 @@
 path = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data\Dataset\";
 N = size(dir(path), 1) - 2; % remove '.' and '..'
+ref_signal = sprintf('signal_%d', 4); % 3 for LV pacing or 4 for RV pacing
 
-subject_num = 15;
-if true 
-% for subject_num = 1:N
+results = cell(0);
+errors_messages = string();
+
+for subject_num = 11:29
     subject_name = sprintf('subject_%03d', subject_num);
-    % printProgress(subject_num, N, subject_name);
-
-    SubjectPath = fullfile(path, subject_name);
-    DATA = readSubject(SubjectPath);
-
-    RESULT = process_subject(DATA);
+    printProgress(subject_num-10, N-11, subject_name);
+    try    
+        SubjectPath = fullfile(path, subject_name);
+        DATA = readSubject(SubjectPath);
+    
+        RESULT = process_subject(DATA, ref_signal);
+        results{end+1} = RESULT;
+    catch ME
+        log_str = sprintf("Error in %s: %s", subject_name, error2text(ME));
+        errors_messages(end+1, 1) = log_str;
+    end
 end
 
-%%
-show_result(DATA, RESULT);
 
-%%
-function show_result(DATA, RESULT)
-    qtripy_en = true;
+output_dir = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data";
+file_name = sprintf("ecgi_2026_result_%s.mat", ref_signal);
+
+save(fullfile(output_dir, file_name), "results");
+
+%% ------------------------------------------------------------------------
+% ----------------------------- PLOT ALL ----------------------------------
+% -------------------------------------------------------------------------
+
+output_dir = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data";
+file_name = "ecgi_2026_result_signal_3.mat";
+% file_name = "ecgi_2026_result_signal_4.mat";
+
+loaded_results = load(fullfile(output_dir, file_name));
+results = loaded_results.results;
+
+% show_single_result(DATA, RESULT);
+% display_results_grid(results);
+
+%% ------------------------------------------------------------------------
+% ----------------------------- ANALYSE SINGLE CASE -----------------------
+% -------------------------------------------------------------------------
+subject_num = 19;
+
+subject_name = sprintf('subject_%03d', subject_num);
+SubjectPath = fullfile(path, subject_name);
+DATA = readSubject(SubjectPath);
+
+RESULT = process_subject(DATA, ref_signal);
+show_single_result(RESULT);
+
+%% ------------------------------------------------------------------------
+% -------------------------------- FUNCTIONS ------------------------------
+% -------------------------------------------------------------------------
+
+function display_results_grid(results, grid_rows, grid_cols)
+    % DISPLAY_RESULTS_GRID Visualizes inv_rep from an array of results
+    % using a 3D grid layout via Result3D.
+    
+    % Set default grid dimensions (4x2) if not provided
+    if nargin < 3
+        grid_rows = 2;
+    end
+    if nargin < 4
+        grid_cols = 5;
+    end
+    
+    num_results = numel(results);
+    max_panels = grid_rows * grid_cols;
+    
+    q = initResult3D();
+    q.disable_debounce();
+    q.set_panels_number(grid_cols, grid_rows);
+    q.background_color("white");
+    q.color_range(200, 400); % Optional: Un-comment to lock color scale
+    
+    % Iterate over the results, up to the maximum number of panels
+    for i = 1:min(num_results, max_panels)
+        % Calculate the current row and column (1-based indexing)
+        r = ceil(i / grid_cols);
+        c = mod(i - 1, grid_cols) + 1;
+        
+        q.set_active_panel(c, r);
+        
+        % Render 3D surface and values
+        q.surface(results{i}.VER, results{i}.TRI);
+        q.values(results{i}.inv_rep);
+        
+        % Try to extract signal name or use index for the label
+        if isfield(results{i}, 'init_corr')
+            panel_label = sprintf( ...
+                "init: %.2f\nfinal: %.2f", ...
+                results{i}.init_corr(1, 2), ...
+                results{i}.final_corr(1, 2));
+        else
+            panel_label = "rep";
+        end
+        q.text(panel_label, [0.1, 0.9], 10);
+    end
+    
+    % Log a message if there are more results than available panels
+    if num_results > max_panels
+        fprintf("Notice: Displaying first %d results. %d results were omitted.\n", max_panels, num_results - max_panels);
+    end
+end
+
+function show_single_result(RESULT)
+    qtripy_en = false;
     ecg_en = true;
 
     if ecg_en
         signal_name     = RESULT.signal_name;
         LAY             = loadmat('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseArno\BEM\inverse\mla\standard12.mla');
-        onset_qrs       = DATA.SIGNALS.INFO.(signal_name).MORPHOLOGY.ALL.SPECS.onsetqrs;
-        end_twave       = DATA.SIGNALS.INFO.(signal_name).MORPHOLOGY.ALL.SPECS.endtwave;
 
-        signal_ref      = DATA.SIGNALS.ECG_BEATS.VMEDIANECG.(signal_name)(:, onset_qrs:end_twave);
-        signal_inv      = RESULT.inv_signal;
-        signal_map      = RESULT.map_signal;
+        signal_ref      = RESULT.signal_ref;
+        signal_init     = RESULT.signal_init;
+        signal_final    = RESULT.signal_final;
 
         figure(1); clf; hold on;
         set(gcf, 'Name', 'Result');
-        sigplot(signal_ref, 'Black = Measured, Red = Simulated, Blue = Mapper', LAY, 1.5, 'k', 1);
-        sigplot(lowpassma(signal_inv, 5), '', LAY, 1.5, 'r', 1);
-        sigplot(lowpassma(signal_map, 5), '', LAY, 1.5, 'b', 1);
-
-        fprintf("Result RD new_inv: %.3f mapper:%.3f\n", RelativeDistance(signal_ref, signal_inv), RelativeDistance(signal_ref, signal_map));
+        sigplot(signal_ref, 'Black = Measured, Blue = sim_init, Red = sim_final', LAY, 1.5, 'k', 1);
+        sigplot(lowpassma(signal_init, 5), '', LAY, 1.5, 'b', 1);
+        sigplot(lowpassma(signal_final, 5), '', LAY, 1.5, 'r', 1);
+        
+        corr_init   = corrcoef(signal_ref, signal_init);
+        corr_final  = corrcoef(signal_ref, signal_final);
+        fprintf("Result CORR sim_init: %.3f sim_final:%.3f\n", corr_init(1,2), corr_final(1,2));
     end
 
     if qtripy_en
-        transparency = 0.0;
-        gradient_bins = 25;
-        q = initQtripy();
+        q = initResult3D();
         
-        q.reset();
         q.disable_debounce();
-        q.set_panels_number(1,3);
+        q.set_panels_number(1,2);
         q.background_color("white");
         q.color_range(200, 400);
-        q.gradient_bins(gradient_bins);
-        q.text(RESULT.signal_name, [0.3, 0.95]);
-        
-        % mapper
-        q.set_active_panel(1, 1);
-        q.surface(DATA.GEOM.ventr.VER, DATA.GEOM.ventr.ITRI);
-        q.values(RESULT.map_rep);
-        q.text(sprintf("mapper_rep"), [0.1, 0.9]);
+        % q.text(RESULT.signal_name, [0.3, 0.95]);
         
         % inv
-        q.set_active_panel(1, 2);
-        q.surface(DATA.GEOM.ventr.VER, DATA.GEOM.ventr.ITRI);
+        q.set_active_panel(1, 1);
+        q.surface(RESULT.VER, RESULT.TRI);
         q.values(RESULT.inv_rep);
-        q.text(sprintf("inv(ap)_rep"), [0.1, 0.6]);
+        q.text(sprintf("inv(ap)_rep corr:%.2f", RESULT.final_corr(1,2)), [0.1, 0.9]);
 
         % init_rep
-        q.set_active_panel(1, 3);
-        q.surface(DATA.GEOM.ventr.VER, DATA.GEOM.ventr.ITRI);
+        q.set_active_panel(1, 2);
+        q.surface(RESULT.VER, RESULT.TRI);
         q.values(RESULT.init_rep);
-        q.text(sprintf("init_rep"), [0.1, 0.3]);
+        q.text(sprintf("init_rep corr:%.2f", RESULT.init_corr(1,2)), [0.1, 0.4]);
 
     end
 end
 
 
-function RESULT = process_subject(DATA)
+function RESULT = process_subject(DATA, ref_signal_name)
     GEOM.type = 'ventricles';
-    lead_system = 'xstandard12lead'; %'x65Nijmegen' 'x12plus3leads' 'xstandard12lead';
-    ref_signal = sprintf('signal_%d', 4); % 3 for LV pacing or 4 for RV pacing
+    lead_system = 'xstandard12lead'; % 'x65Nijmegen' 'x12plus3leads' 'xstandard12lead';
     
-    onset_qrs       = DATA.SIGNALS.INFO.(ref_signal).MORPHOLOGY.ALL.SPECS.onsetqrs;
-    end_twave       = DATA.SIGNALS.INFO.(ref_signal).MORPHOLOGY.ALL.SPECS.endtwave;
-    duration_qrs    = DATA.SIGNALS.INFO.(ref_signal).MORPHOLOGY.ALL.SPECS.qrsduration;
-    twave_peak      = DATA.SIGNALS.INFO.(ref_signal).MORPHOLOGY.ALL.SPECS.time_apexT - onset_qrs;
-    GEOM.BSM        = baselinecor(DATA.SIGNALS.ECG_BEATS.VMEDIANECG.(ref_signal)(:, onset_qrs:end_twave));
+    available_signals = fieldnames(DATA.SIGNALS.ECG_BEATS.VMEDIANECG);
+    if ~ismember(ref_signal_name, available_signals)
+        error("SIGNAL %s not found for this subject.", ref_signal_name);
+    end
+    
+    available_signals_info = fieldnames(DATA.SIGNALS.INFO);
+    if ~ismember(ref_signal_name, available_signals_info)
+        error("INFO for %s not found for this subject.", ref_signal_name);
+    end
+    
+    % =====================================================================
+    % SIGNAL PREPROCESSING & MORPHOLOGY (FROM MAPPER MEDIANV)
+    % =====================================================================
+    mapper_cat = 'x12ECG'; % Change to 'BSM' if using body surface mapping .imap
+    
+    % Select the first MEDIANV entry that contains a valid medianecg waveform
+    median_beats = DATA.MAPPER.(mapper_cat).(ref_signal_name).BEATS.MEDIANV;
+    beat_idx = find(arrayfun(@(b) isfield(b.RES, 'medianecg') && ~isempty(b.RES.medianecg), median_beats), 1, 'first');
+    if isempty(beat_idx)
+        error('No valid medianecg waveform found in DATA.MAPPER.%s.%s.BEATS.MEDIANV.', mapper_cat, ref_signal_name);
+    end
+    
+    mapper_res   = median_beats(beat_idx).RES;
+    morph_data   = mapper_res.SPECS;
+    onset_qrs    = round(morph_data.onsetqrs);
+    end_twave    = round(morph_data.endtwave);
+    duration_qrs = morph_data.qrsduration;
+    twave_peak = morph_data.time_apexT - onset_qrs;
+    
+    % Build and baseline-correct the cropped Reference Signal
+    GEOM.BSM = baselinecor(mapper_res.medianecg(:, onset_qrs:end_twave));
+    
+    % Build clean SPECS structure, removing unused legacy parameters
+    GEOM.SPECS = struct();
+    GEOM.SPECS.onsetqrs     = 1; % Start of the cropped matrix
+    GEOM.SPECS.onsetp       = 0;
+    GEOM.SPECS.signalLength = size(GEOM.BSM, 2);
+    GEOM.SPECS.qrstduration = duration_qrs;
+    GEOM.SPECS.time_Jpoint  = duration_qrs; % End of QRS relative to start
+    GEOM.SPECS.time_apexT   = twave_peak;
 
+    % Geometry matrices
     GEOM.VER        = DATA.VENTR.geom.VER;
     GEOM.ITRI       = DATA.VENTR.geom.ITRI;
     GEOM.AMA        = DATA.VENTR.AMA.(lead_system);
     GEOM.DIST       = DATA.VENTR.DIST3D;
     GEOM.DISTsurf   = DATA.VENTR.DISTsurf;
     GEOM.DIST2W     = DATA.VENTR.DISTanis;
-    GEOM.ADJ2W      = DATA.VENTR.ADJanis;   % ventricles.adjanis; 
-    GEOM.neigh      = DATA.VENTR.ADJneigh;  % ventricle.adjneigh
-    GEOM.ADJ        = DATA.VENTR.ADJ3D;     % ventricle.adj3d
-    GEOM.LAY        = loadmat('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseArno\BEM\inverse\mla\standard12.mla'); % prague99.mla
+    GEOM.ADJ2W      = DATA.VENTR.ADJanis;   
+    GEOM.neigh      = DATA.VENTR.ADJneigh;  
+    GEOM.ADJ        = DATA.VENTR.ADJ3D;     
+    GEOM.LAY        = loadmat('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseArno\BEM\inverse\mla\standard12.mla');
     GEOM.RegionIdx  = DATA.GEOM.ventr.segments;
     
     num_nodes           = length(GEOM.VER);
-    GEOM.TVER           = zeros(size(GEOM.BSM, 1), 3);
+    GEOM.TVER           = zeros(size(GEOM.BSM, 1), 3); % Note: GEOM.BSM is not yet assigned here, consider moving this below GEOM.BSM assignment
     GEOM.purkinjever    = zeros(num_nodes, 1);
     GEOM.Lpurkinjever   = zeros(num_nodes, 1);
     GEOM.Rpurkinjever   = zeros(num_nodes, 1);
     GEOM.Rfreewallver   = zeros(num_nodes, 1);
     GEOM.endoVER        = zeros(num_nodes, 1);
-    
-    
     GEOM.pS = [];
     GEOM.anisotropyRatio = 0.5; % value only to save in logs
     
-    % GEOM.specs(2) - początek analizowanego sygnału (np. początek QRS)
-    % GEOM.specs(3) - koniec QRS (na tej podstawie liczone jest qrsduration)
-    % GEOM.specs(4) - używane do estymacji repolaryzacji
-    % GEOM.specs(5) - koniec analizowanego sygnału (koniec załamka T)
-    GEOM.specs = [0, 1, 100, 200, 500];
-    GEOM.SPECS = struct();
-    GEOM.SPECS.onsetqrs = GEOM.specs(2);
-    GEOM.SPECS.onsetp = 0; % used only in atria mode
-    GEOM.SPECS.qrstduration = GEOM.specs(5) - GEOM.specs(2) + 1;
-    GEOM.SPECS.time_Jpoint = GEOM.specs(3);
-    GEOM.SPECS.time_Vstim = 1; % used only in stim mode
-    GEOM.SPECS.time_apexT = 275;
-    GEOM.SPECS.depSlope = 1.0;
-    GEOM.SPECS.repCorrection = 0;
-    GEOM.SPECS.signalLength = size(GEOM.BSM, 2);
-    GEOM.SPECS.useCumsum = false;
-    GEOM.SPECS.initialSlope = 1;
-    GEOM.SPECS.plateauslope = 0.02;
-    GEOM.SPECS.repslope = 0.045;
-    GEOM.SPECS.scaleAmpl = 15;
-
+    % =====================================================================
+    % LOOKUP TABLE SETUP
+    % =====================================================================
     load('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseMy\getApLut\ApLut_niceApd.mat');
     lower_lim = twave_peak - duration_qrs * 0.25;
     upper_lim = twave_peak + duration_qrs * 0.25;
+    
+    % Filter LUT for plausible APD templates
     GEOM.LUT = LUT([LUT.APD] > lower_lim & [LUT.APD] < upper_lim);
     
-    % __________initial dep and rep__________
-    velocity = 1.0; % m/s
-    init = simplyfocusscan(GEOM, velocity);
-    init_dep = DATA.MAPPER.x12ECG.(ref_signal).BEATS.ALL.RES(1).finaldep;
+    % =====================================================================
+    % INITIAL GUESS FOR DEPOLARIZATION & REPOLARIZATION
+    % =====================================================================
+    % Fetch static mapper depolarization
+    init_dep = DATA.MAPPER.x12ECG.(ref_signal_name).BEATS.MEDIANV(1).RES.finaldep;
     
-    % init = lineargradientscan(GEOM, [0, 1, -0.2], velocity); % dep vector
-    % init = lineargradientscan(GEOM, [-1, 0, 0], 0.5);
-    init = lineargradientscan(GEOM, [-1, 0, 0], [lower_lim, upper_lim]);
+    % Setup Repolarization gradient based on pacing protocol
+    if (ref_signal_name == "signal_4") % RV pacing
+        gradient_direction = [-1, 0, 0];
+    elseif (ref_signal_name == "signal_3") % LV pacing 
+        gradient_direction = [1, 0, 0]; 
+    else
+        error("Unrecognised ref_signal_name - %s", ref_signal_name);
+    end
+    init = lineargradientscan(GEOM, gradient_direction, [lower_lim, upper_lim]);
     init_rep = init.rep;
     
-    % _________inv_model setup____________
+    % =====================================================================
+    % INVERSE MODEL CONFIGURATION & EXECUTION
+    % =====================================================================
     murep = 1e-4;
-    
     param_configs(1).name = 'Repolarization';
     param_configs(1).initial_value = init_rep;
     param_configs(1).mu = murep;
@@ -156,12 +261,13 @@ function RESULT = process_subject(DATA)
     
     settings = struct();
     settings.maxiter = 4;
-    settings.plot_en = true;
     settings.lpass = 1;
     settings.mode = 4;
     settings.useWeighedRd = 0;
     settings.MINRD = 0.18;
     settings.stopcrit = 1e-4;
+    settings.plot_en = true;
+    settings.verbose = false;
     
     fixed_dep = init_dep;
     opt_func = @(INV, params, notchopt, amplopt) gettres_v_rep(INV, params, fixed_dep, notchopt, amplopt);
@@ -169,19 +275,30 @@ function RESULT = process_subject(DATA)
     inv_model   = INVERSE_MODEL(GEOM, param_configs, settings, opt_func);
     inv_results = inv_model.run_optimization();
 
-    opt_func_mapper = @(INV, params, notchopt, amplopt) gettres_v_mapper(INV, params, fixed_dep, notchopt, amplopt);
-    mapper_model    = INVERSE_MODEL(GEOM, param_configs, settings, opt_func_mapper);
-    mapper_results  = mapper_model.run_optimization();
 
+    init_eval = opt_func(inv_model.INV, {init_rep}, struct('pot',[]), struct('pot',[]));
+    % =====================================================================
+    % COMPILE RESULTS
+    % =====================================================================
     RESULT = struct();
-    RESULT.signal_name  = ref_signal;
+
+    RESULT.signal_name  = ref_signal_name;
     RESULT.lead_name    = lead_system;
+    RESULT.VER          = DATA.GEOM.ventr.VER;
+    RESULT.TRI          = DATA.GEOM.ventr.ITRI;
+
     RESULT.fixed_dep    = fixed_dep;
-    RESULT.map_data_dep = DATA.MAPPER.x12ECG.(ref_signal).BEATS.ALL.RES(1).finaldep;
-    RESULT.map_data_rep = DATA.MAPPER.x12ECG.(ref_signal).BEATS.ALL.RES(1).finalrep;
     RESULT.inv_rep      = inv_results.final_params{1};
-    RESULT.inv_signal   = inv_results.simulated_ecg;
-    RESULT.map_rep      = mapper_results.final_params{1};
-    RESULT.map_signal   = mapper_results.simulated_ecg;
     RESULT.init_rep     = init_rep;
+
+    RESULT.signal_ref   = GEOM.BSM;
+    RESULT.signal_final = inv_results.simulated_ecg;
+    RESULT.signal_init  = init_eval.PHIA;
+
+    RESULT.final_corr   = corrcoef(GEOM.BSM, inv_results.simulated_ecg);
+    RESULT.init_corr    = corrcoef(GEOM.BSM, init_eval.PHIA);
+    
+    if anynan(RESULT.final_corr) || anynan(RESULT.init_corr)
+        error("NaN values in corrcoef")
+    end
 end

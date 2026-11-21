@@ -93,48 +93,68 @@ function SIGNALS = readIecgMorphology(SIGNALS, signaldir)
             % --- Wydobycie wartości morfologicznych ---
             SPECS = struct();
             
-            % Wydobycie wszystkich bloków MEANTSIDIAGNOSTIC wewnątrz danego ECGFiledata
-            diagnosticBlocks = regexp(block, '(?s)<MEANTSIDIAGNOSTIC.*?</MEANTSIDIAGNOSTIC>', 'match');
-            validBlock = '';
+            % --- Wydobycie wartości morfologicznych z podziałem na sekcje ---
+            sectionBlocks = regexp(block, '(?s)<([a-zA-Z0-9_]+results)>(.*?)</\1>', 'tokens');
             
-            % Szukamy bloku, w którym PeakQRS NIE WYNOSI -1
-            for d = 1:length(diagnosticBlocks)
-                dBlock = diagnosticBlocks{d};
-                peak_qrs_val = parseTag(dBlock, 'PeakQRS', NaN);
+            if isempty(sectionBlocks)
+                sectionBlocks = {{'ALL', block}};
+            end
+            
+            for s = 1:length(sectionBlocks)
+                sectionName = upper(strrep(sectionBlocks{s}{1}, 'results', ''));
+                sectionContent = sectionBlocks{s}{2};
+
+                % Szukamy bloków MEANTSIDIAGNOSTIC lub CyncRESULT w sekcji
+                diagnosticBlocks = regexp(sectionContent, '(?s)<(MEANTSIDIAGNOSTIC|CyncRESULT).*?</\1>', 'match');
+                validBlock = '';
                 
-                if ~isnan(peak_qrs_val) && peak_qrs_val ~= -1
-                    validBlock = dBlock;
-                    break; % Znaleziono poprawny blok
+                % Szukamy bloku, w którym PeakQRS lub onsetQRS NIE WYNOSI -1
+                for d = 1:length(diagnosticBlocks)
+                    dBlock = diagnosticBlocks{d};
+                    peak_qrs_val = parseTag(dBlock, 'PeakQRS', NaN);
+                    onset_qrs_val = parseTag(dBlock, 'onsetQRS', NaN);
+                    
+                    if (~isnan(peak_qrs_val) && peak_qrs_val ~= -1) || (~isnan(onset_qrs_val) && onset_qrs_val ~= -1)
+                        validBlock = dBlock;
+                        break; 
+                    end
                 end
-            end
-            
-            % Jeśli żaden poprawny blok nie został znaleziony (lub w ogóle ich nie ma), używamy całego blocku jako fallback
-            if isempty(validBlock)
-                validBlock = block;
-            end
-            
-            % Funkcja przeszukująca ZWERYFIKOWANY blok tekstu
-            getVal = @(tag, defaultVal) parseTag(validBlock, tag, defaultVal);
-            
-            SPECS.onsetP      = getVal('Pwave_onset', NaN);
-            SPECS.onsetqrs    = getVal('onsetQRS', 1);
-            SPECS.endtwave    = getVal('Twave_end', NaN);
-            SPECS.time_Jpoint = getVal('EndQRS', SPECS.onsetqrs);
-            SPECS.time_apexT  = getVal('PeakTwave', NaN);
-            SPECS.PeakQRS     = getVal('PeakQRS', NaN);
-
-            % Obliczenia czasów trwania
-            SPECS.qrsduration  = SPECS.time_Jpoint - SPECS.onsetqrs;
-            SPECS.qrstduration = SPECS.endtwave - SPECS.onsetqrs;
-
-            % --- Zapisanie metryk wprost do SIGNALS.INFO ---
-            if ~isempty(beat_str)
-                beat_num = str2double(beat_str);
-                if ~isnan(beat_num)
-                    SIGNALS.INFO.(out_name).MORPHOLOGY_BEATS.(ext_str)(beat_num).SPECS = SPECS;
+                
+                if isempty(validBlock) && strcmp(sectionName, 'ALL')
+                    validBlock = sectionContent; % Fallback
+                elseif isempty(validBlock)
+                    continue; % Brak poprawnych danych dla tej specyficznej sekcji
                 end
-            else
-                SIGNALS.INFO.(out_name).MORPHOLOGY.(ext_str).SPECS = SPECS;
+                
+                getVal = @(tag, defaultVal) parseTag(validBlock, tag, defaultVal);
+                
+                SPECS = struct();
+                SPECS.onsetP      = getVal('Pwave_onset', NaN);
+                SPECS.onsetqrs    = getVal('onsetQRS', 1);
+                SPECS.endtwave    = getVal('Twave_end', NaN);
+                SPECS.time_Jpoint = getVal('EndQRS', SPECS.onsetqrs);
+                SPECS.time_apexT  = getVal('PeakTwave', NaN);
+                SPECS.PeakQRS     = getVal('PeakQRS', NaN);
+
+                SPECS.qrsduration  = SPECS.time_Jpoint - SPECS.onsetqrs;
+                SPECS.qrstduration = SPECS.endtwave - SPECS.onsetqrs;
+
+                target_ext = ext_str;
+                if strcmp(ext_str, 'ALL') && ~strcmp(sectionName, 'ALL')
+                    target_ext = sectionName;
+                elseif ~strcmp(sectionName, 'ALL')
+                    target_ext = [ext_str '_' sectionName];
+                end
+
+                % --- Zapisanie metryk wprost do SIGNALS.INFO ---
+                if ~isempty(beat_str)
+                    beat_num = str2double(beat_str);
+                    if ~isnan(beat_num)
+                        SIGNALS.INFO.(out_name).MORPHOLOGY_BEATS.(target_ext)(beat_num).SPECS = SPECS;
+                    end
+                else
+                    SIGNALS.INFO.(out_name).MORPHOLOGY.(target_ext).SPECS = SPECS;
+                end
             end
         end
     end

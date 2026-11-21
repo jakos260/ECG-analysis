@@ -619,44 +619,72 @@ Awct = mean(AthorsoIn(wct,:));
 end
 
 %%=======================================================================
-function [M, extraresult]=loadmat(name)
-f=fopen(name);
-if (f==-1)
-    M=[];
-    extraresult='';
-    return;
-end
-[N,nr]=fscanf(f,'%d',2);
-if (nr~=2)
-    fclose(f);
-    f=fopen(name);
-    [magic ,nr]=fread(f,8,'char');
-    if (char(magic')==';;mbfmat')
-        fread(f,1,'char');
-        hs=fread(f,1,'long');
-        fread(f,1,'char');
-        fread(f,1,'char');
-        fread(f,1,'char');
-        N=fread(f,2,'long');
-        M=fread(f,[N(2),N(1)],'double');
-    else
-        fclose(f);
-        f=fopen(name);
-        N=fread(f,2,'long');
-        M=fread(f,[N(2),N(1)],'float');
+function [M, extraresult] = loadmat(name)
+    f = fopen(name, 'rb');
+    if (f == -1)
+        M = [];
+        extraresult = '';
+        return;
     end
-else
-    M=fscanf(f,'%f',[N(2) N(1)]);
-end
-[extra,nextra]=fread(f,1000,'char');
-fclose(f);
-extra = char(extra);
-if ~all(isspace(extra))
-else
-    extra=[];
-end
-M=M';
-extraresult=extra;
+
+    % Determine total file size to detect float32 vs float64 payloads
+    fseek(f, 0, 'eof');
+    fileSize = ftell(f);
+    frewind(f);
+
+    [N, nr] = fscanf(f, '%d', 2);
+    if (nr ~= 2)
+        frewind(f);
+        magic = fread(f, 8, 'char');
+        if numel(magic) == 8 && strcmp(char(magic'), ';;mbfmat')
+            fread(f, 1, 'char');
+            hs = fread(f, 1, 'int32'); %#ok<NASGU>
+            fread(f, 3, 'char');
+            N = fread(f, 2, 'int32');
+            if numel(N) < 2
+                fclose(f); M = []; extraresult = []; return;
+            end
+            remBytes = fileSize - ftell(f);
+            nElems = double(N(1)) * double(N(2));
+            if remBytes == nElems * 4
+                precision = 'single';
+            else
+                precision = 'double';
+            end
+            M = fread(f, [N(2), N(1)], precision);
+        else
+            frewind(f);
+            N = fread(f, 2, 'int32');
+            if numel(N) < 2
+                fclose(f); M = []; extraresult = []; return;
+            end
+            remBytes = fileSize - ftell(f);
+            nElems = double(N(1)) * double(N(2));
+
+            % Auto-detect double (8 B/elem) vs single (4 B/elem)
+            if remBytes == nElems * 8
+                precision = 'double';
+            elseif remBytes == nElems * 4
+                precision = 'single';
+            elseif remBytes > nElems * 8
+                precision = 'double';
+            else
+                precision = 'single';
+            end
+            M = fread(f, [N(2), N(1)], precision);
+        end
+    else
+        M = fscanf(f, '%f', [N(2), N(1)]);
+    end
+
+    [extra, ~] = fread(f, 1000, 'char');
+    fclose(f);
+    extra = char(extra);
+    if all(isspace(extra))
+        extra = [];
+    end
+    M = M';
+    extraresult = extra;
 end
 
 %%========================================================================
