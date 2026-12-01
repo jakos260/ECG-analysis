@@ -1,6 +1,6 @@
 {
   "name": "Dataset Rebuild Instructions",
-  "generated_at": "2026-10-12T12:38:05.074404+00:00",
+  "generated_at": "2026-12-01T14:55:49.141055+00:00",
   "data_root": "C:\\Users\\Admin\\Documents\\Projects\\ecg_project\\Scripts\\data",
   "subject_registry": {
     "subject_001": {
@@ -2194,6 +2194,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_12 plus 3 leads.lead",
+      "destination": "Dataset\\subject_011\\model\\12 plus 3 leads.lead"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_65 Nijmegen.lead",
+      "destination": "Dataset\\subject_011\\model\\65 Nijmegen.lead"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_99 Prague.lead",
       "destination": "Dataset\\subject_011\\model\\99 Prague.lead"
     },
@@ -2201,6 +2211,11 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_all.vedl",
       "destination": "Dataset\\subject_011\\model\\all.vedl"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_Amsterdam.lead",
+      "destination": "Dataset\\subject_011\\model\\Amsterdam.lead"
     },
     {
       "op": "cp",
@@ -2234,6 +2249,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_Nijmegen_2015.lead",
+      "destination": "Dataset\\subject_011\\model\\Nijmegen_2015.lead"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_Nijmegen_2015_inverted.lead",
+      "destination": "Dataset\\subject_011\\model\\Nijmegen_2015_inverted.lead"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_rca.tri",
       "destination": "Dataset\\subject_011\\model\\rca.tri"
     },
@@ -2264,8 +2289,33 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thorax.tvedl",
+      "destination": "Dataset\\subject_011\\model\\thorax.tvedl"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thorax.tvedl.txt",
+      "destination": "Dataset\\subject_011\\model\\thorax.tvedl.txt"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thorax.vedl",
       "destination": "Dataset\\subject_011\\model\\thorax.vedl"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thorax.vedl.txt",
+      "destination": "Dataset\\subject_011\\model\\thorax.vedl.txt"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thorax12_plus_3_leads.tri",
+      "destination": "Dataset\\subject_011\\model\\thorax12_plus_3_leads.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thorax65_Nijmegen.tri",
+      "destination": "Dataset\\subject_011\\model\\thorax65_Nijmegen.tri"
     },
     {
       "op": "cp",
@@ -2301,6 +2351,11 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thoraxNijmegen_2015.tri",
       "destination": "Dataset\\subject_011\\model\\thoraxNijmegen_2015.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat001_model\\IKEM_Pat001_model_thoraxNijmegen_2015_inverted.tri",
+      "destination": "Dataset\\subject_011\\model\\thoraxNijmegen_2015_inverted.tri"
     },
     {
       "op": "cp",
@@ -2411,6 +2466,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_12 plus 3 leads.lead",
+      "destination": "Dataset\\subject_012\\model\\12 plus 3 leads.lead"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_65 Nijmegen.lead",
+      "destination": "Dataset\\subject_012\\model\\65 Nijmegen.lead"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_99 Prague.lead",
       "destination": "Dataset\\subject_012\\model\\99 Prague.lead"
     },
@@ -2418,6 +2483,11 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_all.vedl",
       "destination": "Dataset\\subject_012\\model\\all.vedl"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_Amsterdam.lead",
+      "destination": "Dataset\\subject_012\\model\\Amsterdam.lead"
     },
     {
       "op": "cp",
@@ -2451,6 +2521,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_Nijmegen_2015.lead",
+      "destination": "Dataset\\subject_012\\model\\Nijmegen_2015.lead"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_Nijmegen_2015_inverted.lead",
+      "destination": "Dataset\\subject_012\\model\\Nijmegen_2015_inverted.lead"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_rca.tri",
       "destination": "Dataset\\subject_012\\model\\rca.tri"
     },
@@ -2463,11 +2543,6 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_rcav.typ",
       "destination": "Dataset\\subject_012\\model\\rcav.typ"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_scarventricles.heartdist",
-      "destination": "Dataset\\subject_012\\model\\scarventricles.heartdist"
     },
     {
       "op": "cp",
@@ -2506,6 +2581,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_thorax12_plus_3_leads.tri",
+      "destination": "Dataset\\subject_012\\model\\thorax12_plus_3_leads.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_thorax65_Nijmegen.tri",
+      "destination": "Dataset\\subject_012\\model\\thorax65_Nijmegen.tri"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_thorax99_Arnhem.tri",
       "destination": "Dataset\\subject_012\\model\\thorax99_Arnhem.tri"
     },
@@ -2538,6 +2623,11 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_thoraxNijmegen_2015.tri",
       "destination": "Dataset\\subject_012\\model\\thoraxNijmegen_2015.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat002_model\\IKEM_Pat002_model_thoraxNijmegen_2015_inverted.tri",
+      "destination": "Dataset\\subject_012\\model\\thoraxNijmegen_2015_inverted.tri"
     },
     {
       "op": "cp",
@@ -2648,6 +2738,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_12 plus 3 leads.lead",
+      "destination": "Dataset\\subject_013\\model\\12 plus 3 leads.lead"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_65 Nijmegen.lead",
+      "destination": "Dataset\\subject_013\\model\\65 Nijmegen.lead"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_99 Prague.lead",
       "destination": "Dataset\\subject_013\\model\\99 Prague.lead"
     },
@@ -2655,6 +2755,11 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_all.vedl",
       "destination": "Dataset\\subject_013\\model\\all.vedl"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_Amsterdam.lead",
+      "destination": "Dataset\\subject_013\\model\\Amsterdam.lead"
     },
     {
       "op": "cp",
@@ -2688,6 +2793,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_Nijmegen_2015.lead",
+      "destination": "Dataset\\subject_013\\model\\Nijmegen_2015.lead"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_Nijmegen_2015_inverted.lead",
+      "destination": "Dataset\\subject_013\\model\\Nijmegen_2015_inverted.lead"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_rca.tri",
       "destination": "Dataset\\subject_013\\model\\rca.tri"
     },
@@ -2700,11 +2815,6 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_rcav.typ",
       "destination": "Dataset\\subject_013\\model\\rcav.typ"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_scarventricles.heartdist",
-      "destination": "Dataset\\subject_013\\model\\scarventricles.heartdist"
     },
     {
       "op": "cp",
@@ -2738,6 +2848,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thorax12_plus_3_leads.tri",
+      "destination": "Dataset\\subject_013\\model\\thorax12_plus_3_leads.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thorax65_Nijmegen.tri",
+      "destination": "Dataset\\subject_013\\model\\thorax65_Nijmegen.tri"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thorax99_Prague.tri",
       "destination": "Dataset\\subject_013\\model\\thorax99_Prague.tri"
     },
@@ -2745,6 +2865,21 @@
       "op": "cp",
       "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thorax_org.tri",
       "destination": "Dataset\\subject_013\\model\\thorax_org.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thoraxAmsterdam.tri",
+      "destination": "Dataset\\subject_013\\model\\thoraxAmsterdam.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thoraxNijmegen_2015.tri",
+      "destination": "Dataset\\subject_013\\model\\thoraxNijmegen_2015.tri"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Models\\IKEM_Pat003_model\\IKEM_Pat003_model_thoraxNijmegen_2015_inverted.tri",
+      "destination": "Dataset\\subject_013\\model\\thoraxNijmegen_2015_inverted.tri"
     },
     {
       "op": "cp",
@@ -6400,6 +6535,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat003_nr_Conf-4_RV pacing_2019-11-29-11-40-53.ecg_2.vmedianecg",
+      "destination": "Dataset\\subject_013\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_2.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat003_nr_Conf-5_2019-11-29-11-43-39.bsm",
       "destination": "Dataset\\subject_013\\signals\\ECG_DATA\\BSM\\signal_5.bsm"
     },
@@ -7000,6 +7140,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Baseline-2_2019-12-9-11-40-19.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Baseline-2_2019-12-9-11-40-19.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Baseline_2019-12-9-11-8-40.bsm",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\BSM\\baseline_1.bsm"
     },
@@ -7012,6 +7162,16 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Baseline_2019-12-9-11-8-40.ecg",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Baseline_2019-12-9-11-8-40.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Baseline_2019-12-9-11-8-40.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7030,6 +7190,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-1_SR_2019-12-9-11-8-40.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-1_SR_2019-12-9-11-8-40.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-2_Atrial pacing 85_2019-12-9-11-16-24.bsm",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\BSM\\signal_2.bsm"
     },
@@ -7042,6 +7212,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-2_Atrial pacing 85_2019-12-9-11-16-24.ecg",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_2.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-2_Atrial pacing 85_2019-12-9-11-16-24.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_2.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7070,6 +7245,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-3_LV AVd 120_2019-12-9-11-19-40.ecg_1.pmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.pmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-3_LV AVd 120_2019-12-9-11-19-40.ecg_1.vmedianecg",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.vmedianecg"
     },
@@ -7090,6 +7270,21 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-4_RV AVd 120_2019-12-9-11-22-58.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-4_RV AVd 120_2019-12-9-11-22-58.ecg_1.pmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.pmedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-4_RV AVd 120_2019-12-9-11-22-58.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-5_2019-12-9-11-26-12.bsm",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\BSM\\signal_5.bsm"
     },
@@ -7102,6 +7297,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-5_2019-12-9-11-26-12.ecg",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_5.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-5_2019-12-9-11-26-12.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7120,6 +7320,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-6_AVd 182 VVd 0_2019-12-9-11-31-36.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_6.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-7_AVd 180 VVd -40_2019-12-9-11-35-20.bsm",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\BSM\\signal_7.bsm"
     },
@@ -7132,6 +7337,16 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-7_AVd 180 VVd -40_2019-12-9-11-35-20.ecg",
       "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_7.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-7_AVd 180 VVd -40_2019-12-9-11-35-20.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat006_nr_Conf-7_AVd 180 VVd -40_2019-12-9-11-35-20.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_016\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7150,6 +7365,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Baseline-2_2020-6-5-10-26-15.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Baseline_2020-6-5-9-56-58.bsm",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\BSM\\baseline_1.bsm"
     },
@@ -7162,6 +7382,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Baseline_2020-6-5-9-56-58.ecg",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Baseline_2020-6-5-9-56-58.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7180,6 +7405,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf-5_2020-6-5-10-13-34.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf1_Sinus_2020-6-5-10-1-35.bsm",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\BSM\\signal_1.bsm"
     },
@@ -7195,6 +7425,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf1_Sinus_2020-6-5-10-1-35.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf2_2020-6-5-10-5-16.bsm",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\BSM\\signal_2.bsm"
     },
@@ -7207,6 +7442,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf2_2020-6-5-10-5-16.ecg",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_2.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf2_2020-6-5-10-5-16.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_2.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7250,6 +7490,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf4_2020-6-5-10-10-31.ecg_1.pmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.pmedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf4_2020-6-5-10-10-31.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf6_2020-6-5-10-19-2.bsm",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\BSM\\signal_6.bsm"
     },
@@ -7262,6 +7512,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf6_2020-6-5-10-19-2.ecg",
       "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_6.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf6_2020-6-5-10-19-2.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_6.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7280,6 +7535,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf7_2020-6-5-10-22-17.ecg_1.pmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.pmedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat007_nr_Conf7_2020-6-5-10-22-17.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_017\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Baseline-2_2020-6-5-11-49-39.bsm",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\BSM\\baseline_2.bsm"
     },
@@ -7292,6 +7557,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Baseline-2_2020-6-5-11-49-39.ecg",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Baseline-2_2020-6-5-11-49-39.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7310,6 +7580,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Baseline_2020-6-5-11-20-17.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf1_Sinus_2020-6-5-11-26-16.bsm",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\BSM\\signal_1.bsm"
     },
@@ -7322,6 +7597,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf1_Sinus_2020-6-5-11-26-16.ecg",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_1.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf1_Sinus_2020-6-5-11-26-16.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7340,6 +7620,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf2_2020-6-5-11-29-30.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_2.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf3_2020-6-5-11-31-56.bsm",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\BSM\\signal_3.bsm"
     },
@@ -7352,6 +7637,21 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf3_2020-6-5-11-31-56.ecg",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_3.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf3_2020-6-5-11-31-56.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf3_2020-6-5-11-31-56.ecg_1.pmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.pmedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf3_2020-6-5-11-31-56.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7370,6 +7670,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf5_2020-6-5-11-40-21.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf5_2020-6-5-11-40-21.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf6_2020-6-5-11-43-40.bsm",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\BSM\\signal_6.bsm"
     },
@@ -7382,6 +7692,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf6_2020-6-5-11-43-40.ecg",
       "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_6.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf6_2020-6-5-11-43-40.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_6.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7400,6 +7715,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf7_2020-6-5-11-46-11.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat008_nr_Conf7_2020-6-5-11-46-11.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_018\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Baseline-2_2020-6-8-11-31-32.bsm",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\BSM\\baseline_2.bsm"
     },
@@ -7412,6 +7737,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Baseline-2_2020-6-8-11-31-32.ecg",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Baseline-2_2020-6-8-11-31-32.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7430,6 +7760,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Baseline_2020-6-8-10-58-48.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-1_Sinus_2020-6-8-11-3-16.bsm",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\BSM\\signal_1.bsm"
     },
@@ -7442,6 +7777,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-1_Sinus_2020-6-8-11-3-16.ecg",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_1.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-1_Sinus_2020-6-8-11-3-16.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7460,6 +7800,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-2_2020-6-8-11-10-0.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_2.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-3_2020-6-8-11-15-12.bsm",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\BSM\\signal_3.bsm"
     },
@@ -7475,6 +7820,16 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-3_2020-6-8-11-15-12.ecg_1.pmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.pmedianecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-3_2020-6-8-11-15-12.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-4_2020-6-8-11-22-11.bsm",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\BSM\\signal_4.bsm"
     },
@@ -7487,6 +7842,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-4_2020-6-8-11-22-11.ecg",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_4.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-4_2020-6-8-11-22-11.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.amedianecg"
     },
     {
       "op": "cp",
@@ -7515,6 +7875,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-5_2020-6-8-11-23-54.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-6_2020-6-8-11-26-17.bsm",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\BSM\\signal_6.bsm"
     },
@@ -7530,6 +7895,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-6_2020-6-8-11-26-17.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_6.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-7_2020-6-8-11-28-53.bsm",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\BSM\\signal_7.bsm"
     },
@@ -7542,6 +7912,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-7_2020-6-8-11-28-53.ecg",
       "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_7.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat009_nr_Conf-7_2020-6-8-11-28-53.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_019\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7620,6 +7995,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat010_nr_Conf-3_2020-6-8-12-25-55.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_020\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat010_nr_Conf-3_2020-6-8-12-25-55.ecg_1.pmedianecg",
       "destination": "Dataset\\subject_020\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.pmedianecg"
     },
@@ -7642,6 +8022,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat010_nr_Conf-4_2020-6-8-12-28-33.ecg",
       "destination": "Dataset\\subject_020\\signals\\ECG_DATA\\12ECG\\signal_4.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat010_nr_Conf-4_2020-6-8-12-28-33.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_020\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.amedianecg"
     },
     {
       "op": "cp",
@@ -7775,6 +8160,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat011_nr_Conf-3 LV-RV_2021-4-6-10-10-43.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_021\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat011_nr_Conf-3 LV-RV_2021-4-6-10-10-43.ecg_1.pmedianecg",
       "destination": "Dataset\\subject_021\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.pmedianecg"
     },
@@ -7797,6 +8187,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat011_nr_Conf-4_2021-4-6-10-12-23.ecg",
       "destination": "Dataset\\subject_021\\signals\\ECG_DATA\\12ECG\\signal_4.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat011_nr_Conf-4_2021-4-6-10-12-23.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_021\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.amedianecg"
     },
     {
       "op": "cp",
@@ -7870,6 +8265,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Baseline-2_2021-4-6-11-50-43.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Baseline_2021-4-6-11-25-58.bsm",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\BSM\\baseline_1.bsm"
     },
@@ -7882,6 +8282,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Baseline_2021-4-6-11-25-58.ecg",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Baseline_2021-4-6-11-25-58.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7900,6 +8305,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-1_2021-4-6-11-26-56.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-2_2021-4-6-11-29-58.bsm",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\BSM\\signal_2.bsm"
     },
@@ -7915,6 +8325,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-2_2021-4-6-11-29-58.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_2.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-3_2021-4-6-11-32-59.bsm",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\BSM\\signal_3.bsm"
     },
@@ -7927,6 +8342,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-3_2021-4-6-11-32-59.ecg",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_3.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-3_2021-4-6-11-32-59.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -7970,6 +8390,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-5_2021-4-6-11-40-21.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-6_2021-4-6-11-44-14.bsm",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\BSM\\signal_6.bsm"
     },
@@ -7982,6 +8407,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-6_2021-4-6-11-44-14.ecg",
       "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_6.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-6_2021-4-6-11-44-14.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_6.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -8000,6 +8430,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat012_nr_Conf-7_2021-4-6-11-47-11.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_022\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Baseline-2_2021-4-6-13-39-26.bsm",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\BSM\\baseline_2.bsm"
     },
@@ -8012,6 +8447,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Baseline-2_2021-4-6-13-39-26.ecg",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Baseline-2_2021-4-6-13-39-26.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\baseline_2.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -8030,6 +8470,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Baseline_2021-4-6-13-8-2.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\baseline_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-1_2021-4-6-13-9-36.bsm",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\BSM\\signal_1.bsm"
     },
@@ -8045,6 +8490,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-1_2021-4-6-13-9-36.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_1.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-2_2021-4-6-13-12-34.bsm",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\BSM\\signal_2.bsm"
     },
@@ -8057,6 +8507,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-2_2021-4-6-13-12-34.ecg",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_2.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-2_2021-4-6-13-12-34.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_2.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -8125,6 +8580,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-5-2_2021-4-6-13-29-17.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_5.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-6_2021-4-6-13-32-26.bsm",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\BSM\\signal_6.bsm"
     },
@@ -8140,6 +8600,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-6_2021-4-6-13-32-26.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_6.ecg_1.vmedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-7_2021-4-6-13-35-56.bsm",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\BSM\\signal_7.bsm"
     },
@@ -8152,6 +8617,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-7_2021-4-6-13-35-56.ecg",
       "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_7.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat013_nr_Conf-7_2021-4-6-13-35-56.ecg_1.vmedianecg",
+      "destination": "Dataset\\subject_023\\signals\\ECG_DATA\\12ECG\\signal_7.ecg_1.vmedianecg"
     },
     {
       "op": "cp",
@@ -8550,6 +9020,11 @@
     },
     {
       "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat016_nr_Conf-3_2021-4-7-12-38-25.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_026\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.amedianecg"
+    },
+    {
+      "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat016_nr_Conf-3_2021-4-7-12-38-25.ecg_1.pmedianecg",
       "destination": "Dataset\\subject_026\\signals\\ECG_DATA\\12ECG\\signal_3.ecg_1.pmedianecg"
     },
@@ -8572,6 +9047,11 @@
       "op": "cp",
       "source": "raw\\Mapper\\ECG_DATA\\Pat016_nr_Conf-4_2021-4-7-12-41-55.ecg",
       "destination": "Dataset\\subject_026\\signals\\ECG_DATA\\12ECG\\signal_4.ecg"
+    },
+    {
+      "op": "cp",
+      "source": "raw\\Mapper\\ECG_DATA\\Pat016_nr_Conf-4_2021-4-7-12-41-55.ecg_1.amedianecg",
+      "destination": "Dataset\\subject_026\\signals\\ECG_DATA\\12ECG\\signal_4.ecg_1.amedianecg"
     },
     {
       "op": "cp",
@@ -9085,11 +9565,6 @@
     },
     {
       "op": "cp",
-      "source": "raw\\Mapper\\Pat001_12ECG testmalecrit.iecgLog.csv",
-      "destination": "Dataset\\subject_011\\mapper\\12ECG testmalecrit.iecgLog.csv"
-    },
-    {
-      "op": "cp",
       "source": "raw\\Mapper\\Pat001_12ECG.iecg",
       "destination": "Dataset\\subject_011\\signals\\12ECG.iecg"
     },
@@ -9440,16 +9915,6 @@
     },
     {
       "op": "cp",
-      "source": "raw\\Mapper\\Pat015_12ECG.iecgbeatLog.csv",
-      "destination": "Dataset\\subject_025\\mapper\\12ECG.iecgbeatLog.csv"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Mapper\\Pat015_12ECG.iecgLog.csv",
-      "destination": "Dataset\\subject_025\\mapper\\12ECG.iecgLog.csv"
-    },
-    {
-      "op": "cp",
       "source": "raw\\Mapper\\Pat015_12ECG.imap",
       "destination": "Dataset\\subject_025\\mapper\\12ECG.imap"
     },
@@ -9472,16 +9937,6 @@
       "op": "cp",
       "source": "raw\\Mapper\\Pat016_12ECG.iecg",
       "destination": "Dataset\\subject_026\\signals\\12ECG.iecg"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Mapper\\Pat016_12ECG.iecgbeatLog.csv",
-      "destination": "Dataset\\subject_026\\mapper\\12ECG.iecgbeatLog.csv"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Mapper\\Pat016_12ECG.iecgLog.csv",
-      "destination": "Dataset\\subject_026\\mapper\\12ECG.iecgLog.csv"
     },
     {
       "op": "cp",
@@ -9582,16 +10037,6 @@
       "op": "cp",
       "source": "raw\\Mapper\\Pat019_BSM.imapLog",
       "destination": "Dataset\\subject_029\\mapper\\BSM.imapLog"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Mapper\\TESTELECTRODES\\Pat001_BSM\\Pat001_BSMthorax.tri",
-      "destination": "Dataset\\subject_011\\mapper\\BSMthorax.tri"
-    },
-    {
-      "op": "cp",
-      "source": "raw\\Mapper\\TESTELECTRODES\\Pat001_BSM\\Pat001_BSMventricles.tri",
-      "destination": "Dataset\\subject_011\\mapper\\BSMventricles.tri"
     },
     {
       "op": "write_json",
@@ -10119,28 +10564,16 @@
     }
   ],
   "warnings": [
-    "Unassigned Mapper file skipped: Ik001SR.col",
-    "Unassigned Mapper file skipped: Ik001SR.tri",
-    "Unassigned Mapper file skipped: Pacing localization Map errors final.xlsx",
-    "Unassigned Mapper file skipped: Pacing localization Map errors finalold.xlsx",
-    "Unassigned Mapper file skipped: Pacing localization Map errors.xlsx",
-    "Unassigned Mapper file skipped: Pacing localization Map errorsold.xlsx",
-    "Unassigned Mapper file skipped: Pat_12ECG.zip",
-    "Unassigned Mapper file skipped: results.txt",
-    "Unassigned Mapper file skipped: results_intrinsic.txt",
-    "Unassigned Mapper file skipped: resultsFinal.txt",
-    "Unassigned Mapper file skipped: test.female.idistr",
-    "Unassigned Mapper file skipped: test.wall",
-    "Unassigned Mapper file skipped: testv.tri",
-    "Unassigned Mapper file skipped: v.tri"
+    "Unassigned Models root file skipped: alvale_Model.xml",
+    "Unassigned Mapper file skipped: ECG_DATA/Pat_12ECG.zip"
   ],
   "summary": {
     "subjects": 29,
-    "model_files_scanned": 992,
-    "mapper_files_scanned": 785,
+    "model_files_scanned": 1020,
+    "mapper_files_scanned": 834,
     "operations": {
       "rm": 1,
-      "cp": 1763,
+      "cp": 1852,
       "write_json": 48
     }
   }
