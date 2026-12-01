@@ -1,6 +1,6 @@
-path = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data\Dataset\";
+path = fullfile(DATA_PATH, "Dataset");
 N = size(dir(path), 1) - 2; % remove '.' and '..'
-ref_signal = sprintf('signal_%d', 4); % 3 for LV pacing or 4 for RV pacing
+ref_signal = sprintf('signal_%d', 3); % 3 for LV pacing or 4 for RV pacing
 
 results = cell(0);
 errors_messages = string();
@@ -21,21 +21,38 @@ for subject_num = 11:29
 end
 
 
-output_dir = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data";
+output_dir = DATA_PATH;
 file_name = sprintf("ecgi_2026_result_%s.mat", ref_signal);
 
-save(fullfile(output_dir, file_name), "results");
+% save(fullfile(output_dir, file_name), "results");
+%%
+EM = struct();
+EM.LV = errors_messages_LV;
+EM.RV = errors_messages_RV;
+save(fullfile(output_dir, "errors_messages.mat"), "EM");
 
 %% ------------------------------------------------------------------------
 % ----------------------------- PLOT ALL ----------------------------------
 % -------------------------------------------------------------------------
-
 output_dir = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data";
-file_name = "ecgi_2026_result_signal_3.mat";
-% file_name = "ecgi_2026_result_signal_4.mat";
+% file_name = "ecgi_2026_result_signal_3.mat";
+file_name = "ecgi_2026_result_signal_4.mat";
 
 loaded_results = load(fullfile(output_dir, file_name));
-results = loaded_results.results;
+results = loaded_results.results(:,3:7);
+
+for i = 1:size(results, 2)
+    repmean_init = round(mean(results{i}.rep_init));
+    repmedi_init = round(median(results{i}.rep_init));
+    repq_25_init = round(quantile(results{i}.rep_init, 0.25));
+    repq_75_init = round(quantile(results{i}.rep_init, 0.75));
+    repmean_final = round(mean(results{i}.rep_final));
+    repmedi_final = round(median(results{i}.rep_final));
+    repq_25_final = round(quantile(results{i}.rep_final, 0.25));
+    repq_75_final = round(quantile(results{i}.rep_final, 0.75));
+    fprintf("%s %s corr rep[min max] init: %.3f [%d %d] final: %.3f [%d %d]", results{i}.subject_name, results{i}.signal_name, results{i}.corr_init(1,2), results{i}.repminmax_init(1), results{i}.repminmax_init(2), results{i}.corr_final(1,2), results{i}.repminmax_final(1), results{i}.repminmax_final(2));
+    fprintf(" | median[Q1,Q3] init: %d [%d %d] final: %d [%d %d]\n", repmedi_init, repq_25_init, repq_75_init, repmedi_final, repq_25_final, repq_75_final);
+end
 
 % show_single_result(DATA, RESULT);
 % display_results_grid(results);
@@ -43,67 +60,56 @@ results = loaded_results.results;
 %% ------------------------------------------------------------------------
 % ----------------------------- ANALYSE SINGLE CASE -----------------------
 % -------------------------------------------------------------------------
-subject_num = 19;
+subject_num = 24;
 
 subject_name = sprintf('subject_%03d', subject_num);
 SubjectPath = fullfile(path, subject_name);
 DATA = readSubject(SubjectPath);
 
-RESULT = process_subject(DATA, ref_signal);
-show_single_result(RESULT);
+RESULT_LV = process_subject(DATA, sprintf('signal_%d', 3)); % 3 for LV pacing or 4 for RV pacing
+RESULT_RV = process_subject(DATA, sprintf('signal_%d', 4)); % 3 for LV pacing or 4 for RV pacing
+% show_single_result(RESULT);
 
 %% ------------------------------------------------------------------------
 % -------------------------------- FUNCTIONS ------------------------------
 % -------------------------------------------------------------------------
 
-function display_results_grid(results, grid_rows, grid_cols)
+function display_results_grid(results)
     % DISPLAY_RESULTS_GRID Visualizes inv_rep from an array of results
     % using a 3D grid layout via Result3D.
     
     % Set default grid dimensions (4x2) if not provided
-    if nargin < 3
-        grid_rows = 2;
-    end
-    if nargin < 4
-        grid_cols = 5;
-    end
-    
+    % if nargin < 3
+    %     grid_rows = 2;
+    % end
+    % if nargin < 4
+    %     grid_cols = 5;
+    % end
+    % 
     num_results = numel(results);
-    max_panels = grid_rows * grid_cols;
+    % max_panels = grid_rows * grid_cols;
     
     q = initResult3D();
     q.disable_debounce();
-    q.set_panels_number(grid_cols, grid_rows);
+    q.set_panels_number(num_results, 2);
     q.background_color("white");
     q.color_range(200, 400); % Optional: Un-comment to lock color scale
     
     % Iterate over the results, up to the maximum number of panels
-    for i = 1:min(num_results, max_panels)
-        % Calculate the current row and column (1-based indexing)
-        r = ceil(i / grid_cols);
-        c = mod(i - 1, grid_cols) + 1;
-        
-        q.set_active_panel(c, r);
-        
-        % Render 3D surface and values
+    for i = 1:num_results        
+        % upper row - INIT RESULT
+        q.set_active_panel(i, 1);
         q.surface(results{i}.VER, results{i}.TRI);
-        q.values(results{i}.inv_rep);
-        
-        % Try to extract signal name or use index for the label
-        if isfield(results{i}, 'init_corr')
-            panel_label = sprintf( ...
-                "init: %.2f\nfinal: %.2f", ...
-                results{i}.init_corr(1, 2), ...
-                results{i}.final_corr(1, 2));
-        else
-            panel_label = "rep";
-        end
+        q.values(results{i}.rep_init);
+        panel_label = sprintf("corr(12ecg): %.3f", results{i}.corr_init(1, 2));
         q.text(panel_label, [0.1, 0.9], 10);
-    end
-    
-    % Log a message if there are more results than available panels
-    if num_results > max_panels
-        fprintf("Notice: Displaying first %d results. %d results were omitted.\n", max_panels, num_results - max_panels);
+
+        % bottom row - FINAL RESULT
+        q.set_active_panel(i, 2);
+        q.surface(results{i}.VER, results{i}.TRI);
+        q.values(results{i}.rep_final);
+        panel_label = sprintf("corr(12ecg): %.3f", results{i}.corr_final(1, 2));
+        q.text(panel_label, [0.1, 0.9], 10);
     end
 end
 
@@ -113,7 +119,7 @@ function show_single_result(RESULT)
 
     if ecg_en
         signal_name     = RESULT.signal_name;
-        LAY             = loadmat('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseArno\BEM\inverse\mla\standard12.mla');
+        LAY             = loadmat(fullfile(PROJECT_PATH, '\inverseArno\BEM\inverse\mla\standard12.mla'));
 
         signal_ref      = RESULT.signal_ref;
         signal_init     = RESULT.signal_init;
@@ -210,7 +216,7 @@ function RESULT = process_subject(DATA, ref_signal_name)
     GEOM.ADJ2W      = DATA.VENTR.ADJanis;   
     GEOM.neigh      = DATA.VENTR.ADJneigh;  
     GEOM.ADJ        = DATA.VENTR.ADJ3D;     
-    GEOM.LAY        = loadmat('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseArno\BEM\inverse\mla\standard12.mla');
+    GEOM.LAY        = loadmat(fullfile(PROJECT_PATH, '\inverseArno\BEM\inverse\mla\standard12.mla'));
     GEOM.RegionIdx  = DATA.GEOM.ventr.segments;
     
     num_nodes           = length(GEOM.VER);
@@ -226,9 +232,10 @@ function RESULT = process_subject(DATA, ref_signal_name)
     % =====================================================================
     % LOOKUP TABLE SETUP
     % =====================================================================
-    load('C:\Users\Admin\Documents\Projects\ecg_project\Scripts\Matlab\ecg_analysis\inverseMy\getApLut\ApLut_niceApd.mat');
+    lut_file_path = fullfile(PROJECT_PATH, "inverseMy", "getApLut", "data", "AP_withAPD_140_415.mat");
+    load(lut_file_path);
     lower_lim = twave_peak - duration_qrs * 0.25;
-    upper_lim = twave_peak + duration_qrs * 0.25;
+    upper_lim = twave_peak + duration_qrs * 0.45;
     
     % Filter LUT for plausible APD templates
     GEOM.LUT = LUT([LUT.APD] > lower_lim & [LUT.APD] < upper_lim);
@@ -238,6 +245,9 @@ function RESULT = process_subject(DATA, ref_signal_name)
     % =====================================================================
     % Fetch static mapper depolarization
     init_dep = DATA.MAPPER.x12ECG.(ref_signal_name).BEATS.MEDIANV(1).RES.finaldep;
+    if(size(init_dep, 1) ~= num_nodes)
+        error("init_dep size (%d,%d) is different than num_nodes (%d)", size(init_dep, 1), size(init_dep, 2), num_nodes);
+    end
     
     % Setup Repolarization gradient based on pacing protocol
     if (ref_signal_name == "signal_4") % RV pacing
@@ -281,24 +291,25 @@ function RESULT = process_subject(DATA, ref_signal_name)
     % COMPILE RESULTS
     % =====================================================================
     RESULT = struct();
-
+    
+    % RESULT.subject_name = DATA.
+    RESULT.subject_name = DATA.subject;
     RESULT.signal_name  = ref_signal_name;
     RESULT.lead_name    = lead_system;
     RESULT.VER          = DATA.GEOM.ventr.VER;
     RESULT.TRI          = DATA.GEOM.ventr.ITRI;
 
     RESULT.fixed_dep    = fixed_dep;
-    RESULT.inv_rep      = inv_results.final_params{1};
-    RESULT.init_rep     = init_rep;
+    RESULT.rep_init     = init_rep;
+    RESULT.rep_final    = inv_results.final_params{1};
 
     RESULT.signal_ref   = GEOM.BSM;
-    RESULT.signal_final = inv_results.simulated_ecg;
     RESULT.signal_init  = init_eval.PHIA;
+    RESULT.signal_final = inv_results.simulated_ecg;
 
-    RESULT.final_corr   = corrcoef(GEOM.BSM, inv_results.simulated_ecg);
-    RESULT.init_corr    = corrcoef(GEOM.BSM, init_eval.PHIA);
-    
-    if anynan(RESULT.final_corr) || anynan(RESULT.init_corr)
-        error("NaN values in corrcoef")
-    end
+    RESULT.corr_init    = corrcoef(GEOM.BSM, init_eval.PHIA);
+    RESULT.corr_final   = corrcoef(GEOM.BSM, inv_results.simulated_ecg);
+
+    RESULT.repminmax_init   = [round(min(RESULT.rep_init)),  round(max(RESULT.rep_init))];
+    RESULT.repminmax_final  = [round(min(RESULT.rep_final)), round(max(RESULT.rep_final))];
 end

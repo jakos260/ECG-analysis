@@ -466,7 +466,7 @@ while time < STOPTIME
     %sxr1   = Xr1_Inf-(Xr1_Inf-sxr1)*exp(-HT/Tau_Xr1);
     %sxr2   = Xr2_Inf-(Xr2_Inf-sxr2)*exp(-HT/Tau_Xr2);
     xrs     = xrss-(xrss-xrs)*exp(-HT/txrs);
-    xrf     = xrss-(xrss-xrs)*exp(-HT/txrf);
+    xrf     = xrss-(xrss-xrf)*exp(-HT/txrf);
     xk1     = xk1ss-(xk1ss-xk1)*exp(-HT/txk1);
     sxs    = (Xs_Inf-(Xs_Inf-sxs)*exp(-HT/Tau_Xs));
     ss     = S_Inf-(S_Inf-ss)*exp(-HT/Tau_S);
