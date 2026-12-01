@@ -75,6 +75,15 @@ def normalize_destination_name(name: str) -> str:
     return name.replace("(", "").replace(")", "").replace("+", "plus")
 
 
+def files_outside_hidden_dirs(root: Path) -> list[Path]:
+    """Return files below root without traversing hidden directories."""
+    files: list[Path] = []
+    for current_root, directories, filenames in os.walk(root):
+        directories[:] = [directory for directory in directories if not directory.startswith(".")]
+        files.extend(Path(current_root) / filename for filename in filenames)
+    return sorted(files)
+
+
 def patient_id_from_name(name: str) -> str | None:
     match = PATIENT_PATTERN.search(name)
     return match.group().upper() if match else None
@@ -220,7 +229,7 @@ def generate_instructions(data_root: Path) -> dict:
         if not current_root.is_dir():
             continue
 
-        for current_path in sorted(path for path in current_root.rglob("*") if path.is_file()):
+        for current_path in files_outside_hidden_dirs(current_root):
             relative_path = current_path.relative_to(current_root)
             target_path = active_root / relative_path
             lower_name = current_path.name.lower()
@@ -420,7 +429,10 @@ def generate_rebuild_instructions(data_root: Path) -> dict:
         raise FileNotFoundError(f"Mapper directory not found: {mapper_root}")
 
     model_subjects = sorted(
-        (path for path in models_root.iterdir() if path.is_dir()),
+        (
+            path for path in models_root.iterdir()
+            if path.is_dir() and not path.name.startswith(".")
+        ),
         key=lambda path: path.name.casefold(),
     )
     if not model_subjects:
@@ -432,6 +444,7 @@ def generate_rebuild_instructions(data_root: Path) -> dict:
     subjects_by_patient: dict[str, tuple[str, Path, str]] = {}
     reserved_destinations: set[Path] = set()
     signal_names: dict[str, dict[str, dict[str, str]]] = {}
+    model_file_count = 0
 
     for index, source_subject in enumerate(model_subjects, start=1):
         subject_name = f"subject_{index:03d}"
@@ -461,7 +474,8 @@ def generate_rebuild_instructions(data_root: Path) -> dict:
             }
         )
 
-        model_files = sorted(path for path in source_subject.rglob("*") if path.is_file())
+        model_files = files_outside_hidden_dirs(source_subject)
+        model_file_count += len(model_files)
         for source_path in model_files:
             relative_parts = list(source_path.relative_to(source_subject).parts)
             if relative_parts[0].casefold() == "ecgs":
@@ -518,7 +532,7 @@ def generate_rebuild_instructions(data_root: Path) -> dict:
             operation("cp", source=str(source_path), destination=str(destination))
         )
 
-    mapper_files = sorted(path for path in mapper_root.rglob("*") if path.is_file())
+    mapper_files = files_outside_hidden_dirs(mapper_root)
     mappings_by_subject: dict[str, dict[str, dict[str, str]]] = {}
     for source_path in mapper_files:
         relative_path = source_path.relative_to(mapper_root)
@@ -584,9 +598,7 @@ def generate_rebuild_instructions(data_root: Path) -> dict:
             if key in item:
                 item[key] = str(Path(item[key]).relative_to(data_root))
 
-    model_file_count = sum(
-        1 for subject in model_subjects for path in subject.rglob("*") if path.is_file()
-    ) + len(loose_model_files)
+    model_file_count += len(loose_model_files)
     return {
         "name": "Dataset Rebuild Instructions",
         "generated_at": datetime.now(timezone.utc).isoformat(),
