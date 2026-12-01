@@ -79,7 +79,7 @@ hold off;
 %% plot AP LUT
 
 % Generate base 1 ms LUTs for all cell types (CT = 1, 2, 3)
-LUT_all = getApLut_niceApd(140, 415);
+% LUT_all = getApLut_niceApd(140, 415);
 
 % Plotting settings
 ct_to_plot = [1, 3];

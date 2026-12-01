@@ -82,6 +82,14 @@ classdef INVERSE_MODEL < handle
                 obj.INV.LUT = GEOM.LUT;
             end
             
+            if isfield(GEOM, 'endoVER') && ~isempty(GEOM.endoVER)
+                obj.INV.endoVER = GEOM.endoVER(:);
+            else
+                warning('INVERSE_MODEL:MissingEndoVER', ...
+                    'GEOM.endoVER is missing. Defaulting all nodes to epicardial (CT = 1).');
+                obj.INV.endoVER = zeros(size(GEOM.VER, 1), 1);
+            end
+            
             % Prepare reference signal and time matrix T
             if isfield(GEOM, 'BSM') && isfield(GEOM.SPECS, 'onsetqrs') && isfield(GEOM.SPECS, 'signalLength')
                 try

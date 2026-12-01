@@ -1,44 +1,49 @@
 path = fullfile(DATA_PATH, "Dataset");
 N = size(dir(path), 1) - 2; % remove '.' and '..'
-ref_signal = sprintf('signal_%d', 3); % 3 for LV pacing or 4 for RV pacing
+EM = struct();
+RESULTS = struct();
 
-results = cell(0);
-errors_messages = string();
+for signal_types = 3:4
+    ref_signal = sprintf('signal_%d', signal_types); % 3 for LV pacing or 4 for RV pacing
+    signal_results = cell(0);
+    errors_messages = string();
+    fprintf("\nProcessing %s\n", ref_signal);
 
-for subject_num = 11:29
-    subject_name = sprintf('subject_%03d', subject_num);
-    printProgress(subject_num-10, N-11, subject_name);
-    try    
-        SubjectPath = fullfile(path, subject_name);
-        DATA = readSubject(SubjectPath);
+    for subject_num = 11:29
+        subject_name = sprintf('subject_%03d', subject_num);
+        printProgress(subject_num-10, N-10, subject_name);
+        try    
+            SubjectPath = fullfile(path, subject_name);
+            DATA = readSubject(SubjectPath);
     
-        RESULT = process_subject(DATA, ref_signal);
-        results{end+1} = RESULT;
-    catch ME
-        log_str = sprintf("Error in %s: %s", subject_name, error2text(ME));
-        errors_messages(end+1, 1) = log_str;
+            RESULT = process_subject(DATA, ref_signal);
+            signal_results{end+1} = RESULT;
+        catch ME
+            log_str = sprintf("Error in %s: %s", subject_name, error2text(ME));
+            errors_messages(end+1, 1) = log_str;
+        end
+    end
+    if signal_types == 3
+        EM.LV = errors_messages;
+        results_LV = signal_results;
+    elseif signal_types == 4
+        EM.RV = errors_messages;
+        results_RV = signal_results;
     end
 end
 
-
-output_dir = DATA_PATH;
-file_name = sprintf("ecgi_2026_result_%s.mat", ref_signal);
-
-% save(fullfile(output_dir, file_name), "results");
-%%
-EM = struct();
-EM.LV = errors_messages_LV;
-EM.RV = errors_messages_RV;
-save(fullfile(output_dir, "errors_messages.mat"), "EM");
+save(fullfile(DATA_PATH, "Dataset", "ecgi_2026_result_LV.mat"), "results_LV");
+save(fullfile(DATA_PATH, "Dataset", "ecgi_2026_result_RV.mat"), "results_RV");
+save(fullfile(DATA_PATH, "Dataset", "errors_messages.mat"), "EM");
 
 %% ------------------------------------------------------------------------
 % ----------------------------- PLOT ALL ----------------------------------
 % -------------------------------------------------------------------------
 output_dir = "C:\Users\Admin\Documents\Projects\ecg_project\Scripts\data";
-% file_name = "ecgi_2026_result_signal_3.mat";
-file_name = "ecgi_2026_result_signal_4.mat";
+% file_name = "ecgi_2026_result_LV.mat";
+file_name = "ecgi_2026_result_RV.mat";
 
-loaded_results = load(fullfile(output_dir, file_name));
+loaded_results = load(fullfile(DATA_PATH, file_name));
 results = loaded_results.results(:,3:7);
 
 for i = 1:size(results, 2)
@@ -60,14 +65,14 @@ end
 %% ------------------------------------------------------------------------
 % ----------------------------- ANALYSE SINGLE CASE -----------------------
 % -------------------------------------------------------------------------
-subject_num = 24;
+subject_num = 23;
 
 subject_name = sprintf('subject_%03d', subject_num);
 SubjectPath = fullfile(path, subject_name);
 DATA = readSubject(SubjectPath);
 
-RESULT_LV = process_subject(DATA, sprintf('signal_%d', 3)); % 3 for LV pacing or 4 for RV pacing
-RESULT_RV = process_subject(DATA, sprintf('signal_%d', 4)); % 3 for LV pacing or 4 for RV pacing
+RESULT_LV = process_subject(DATA, sprintf('signal_%d', 3));
+RESULT_RV = process_subject(DATA, sprintf('signal_%d', 4));
 % show_single_result(RESULT);
 
 %% ------------------------------------------------------------------------
@@ -225,20 +230,49 @@ function RESULT = process_subject(DATA, ref_signal_name)
     GEOM.Lpurkinjever   = zeros(num_nodes, 1);
     GEOM.Rpurkinjever   = zeros(num_nodes, 1);
     GEOM.Rfreewallver   = zeros(num_nodes, 1);
-    GEOM.endoVER        = zeros(num_nodes, 1);
-    GEOM.pS = [];
-    GEOM.anisotropyRatio = 0.5; % value only to save in logs
+
+    % Node type assignment (endoVER: 1 = endocardium -> CT 3, 0 = epicardium -> CT 1)
+    if isfield(DATA, 'GEOM') && isfield(DATA.GEOM, 'ventr') && ...
+       isfield(DATA.GEOM.ventr, 'endoVER') && ~isempty(DATA.GEOM.ventr.endoVER)
+        GEOM.endoVER = DATA.GEOM.ventr.endoVER(:);
+        if length(GEOM.endoVER) ~= num_nodes
+            warning('process_subject:EndoVERSizeMismatch', ...
+                'endoVER length (%d) does not match num_nodes (%d).', length(GEOM.endoVER), num_nodes);
+        end
+    else
+        warning('process_subject:MissingEndoVER', ...
+            'Node type array (DATA.GEOM.ventr.endoVER) is missing. Defaulting all nodes to epicardial (CT = 1).');
+        GEOM.endoVER = zeros(num_nodes, 1);
+    end
     
     % =====================================================================
     % LOOKUP TABLE SETUP
     % =====================================================================
     lut_file_path = fullfile(PROJECT_PATH, "inverseMy", "getApLut", "data", "AP_withAPD_140_415.mat");
-    load(lut_file_path);
+    load(lut_file_path, 'LUT_all');
     lower_lim = twave_peak - duration_qrs * 0.25;
     upper_lim = twave_peak + duration_qrs * 0.45;
     
-    % Filter LUT for plausible APD templates
-    GEOM.LUT = LUT([LUT.APD] > lower_lim & [LUT.APD] < upper_lim);
+    % Filter each cell type LUT independently for plausible APD templates
+    if iscell(LUT_all)
+        GEOM.LUT = cell(size(LUT_all));
+        for ct = 1:numel(LUT_all)
+            if isempty(LUT_all{ct}), continue; end
+            sub_lut = LUT_all{ct};
+            filtered = sub_lut([sub_lut.APD] > lower_lim & [sub_lut.APD] < upper_lim);
+            if isempty(filtered)
+                warning('process_subject:EmptyFilteredLUT', ...
+                    'APD filtering [%.1f, %.1f] emptied LUT{%d}. Falling back to unfiltered LUT{%d}.', ...
+                    lower_lim, upper_lim, ct, ct);
+                GEOM.LUT{ct} = sub_lut;
+            else
+                GEOM.LUT{ct} = filtered;
+            end
+        end
+    else
+        % Backward compatibility for flat struct LUT
+        GEOM.LUT = LUT([LUT.APD] > lower_lim & [LUT.APD] < upper_lim);
+    end
     
     % =====================================================================
     % INITIAL GUESS FOR DEPOLARIZATION & REPOLARIZATION
