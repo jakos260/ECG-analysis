@@ -15,14 +15,23 @@ function TST = gettres_v_rep(INV, params_cell, fixed_dep, notchopt, amplopt)
         amplopt = struct('pot', ones(length(dep_times), 1));
     end
     
-    % 2. Generate action potential matrix (S)
-    TST.S = my_regional_Smode(INV, dep_times, rep_times);
-    
-    % 3. ECG simulation (PHIA) and signal residuals
-    TST.PHIA = lowpassma(INV.AMA * TST.S, INV.lpass);
-    TST.RES  = INV.PHIREF - TST.PHIA(1:size(INV.PHIREF,1), 1:size(INV.PHIREF,2));
-    TST.rd   = norm(TST.RES, 'fro') / INV.normphi;
-    TST.wrd  = sum(rms(TST.RES) ./ (wrd_param + rms(INV.PHIREF)));
+    % 2 Generate action potential matrix (S)
+    use_tvedl = isfield(INV, 'edl_mode') && strcmpi(INV.edl_mode, 'TVEDL');
+
+    if use_tvedl
+        [S_tri, S_ver] = my_regional_Smode_tri(INV, dep_times, rep_times);
+        TST.S     = S_ver; % Vertex-level matrix for OPTIMIZE_NPARAM Jacobian
+        TST.S_tri = S_tri; % Triangle-level matrix used in forward ECG
+        TST.PHIA  = lowpassma(INV.AMA_tri * S_tri, INV.lpass);
+    else
+        TST.S     = my_regional_Smode(INV, dep_times, rep_times);
+        TST.PHIA  = lowpassma(INV.AMA * TST.S, INV.lpass);
+    end
+
+    % 3. ECG simulate (PHIA)
+    TST.RES = INV.PHIREF - TST.PHIA(1:size(INV.PHIREF, 1), 1:size(INV.PHIREF, 2));
+    TST.rd  = norm(TST.RES, 'fro') / INV.normphi;
+    TST.wrd = sum(rms(TST.RES) ./ (wrd_param + rms(INV.PHIREF)));
     
     % 4. Regularization error calculation
     % Depolarization is fixed, thus we omit INV.REGOP multiplication to save compute time

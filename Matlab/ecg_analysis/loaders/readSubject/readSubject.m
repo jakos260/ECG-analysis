@@ -148,123 +148,85 @@ if ~wct_arg
 end
 
 if exist('wct', 'var') && ~isempty(wct)
-    if exist([modeldir 'all.aedl'], 'file')
-        AA = 40 * loadmat([modeldir 'all.aedl']);
-    elseif exist([modeldir 'thorax.aedl'], 'file') 
-        AA = 40 * loadmat([modeldir 'thorax.aedl']);
+    % Load atrial EDL transfer matrix
+    if exist(fullfile(modeldir, 'all.aedl'), 'file')
+        AA = 40 * loadmat(fullfile(modeldir, 'all.aedl'));
+    elseif exist(fullfile(modeldir, 'thorax.aedl'), 'file')
+        AA = 40 * loadmat(fullfile(modeldir, 'thorax.aedl'));
     else
-        AA=[];
+        AA = [];
     end
-    
-    if exist([modeldir 'all.vedl'], 'file')
-        AV = 40*loadmat([modeldir 'all.vedl']);
-    elseif exist([modeldir 'thorax.vedl'], 'file')
-        AV = 40*loadmat([modeldir 'thorax.vedl']);
+
+    % Load ventricular vertex-based EDL transfer matrix (VEDL)
+    if exist(fullfile(modeldir, 'all.vedl'), 'file')
+        AV = 40 * loadmat(fullfile(modeldir, 'all.vedl'));
+    elseif exist(fullfile(modeldir, 'thorax.vedl'), 'file')
+        AV = 40 * loadmat(fullfile(modeldir, 'thorax.vedl'));
     else
-        AV=[];
+        AV = [];
     end
-    
+
+    % Load ventricular triangle-based EDL transfer matrix (TVEDL)
+    if exist(fullfile(modeldir, 'all.tvedl'), 'file')
+        ATV = 40 * loadmat(fullfile(modeldir, 'all.tvedl'));
+    elseif exist(fullfile(modeldir, 'thorax.tvedl'), 'file')
+        ATV = 40 * loadmat(fullfile(modeldir, 'thorax.tvedl'));
+    else
+        ATV = [];
+    end
+
+    % Split VEDL and TVEDL into structured compartment fields
     if ~isempty(AV)
-        n = length(DATA.GEOM.thorax.VER);
-        DATA.VENTR.THORAX = AV(1:n,:);
-        AV = doWCT(AV,calcAwct(DATA.VENTR.THORAX,wct));
-
-        DATA.VENTR.THORAX = AV(1:n,:);
-        if size(AV,1)>n
-            DATA.VENTR.LCAV= (AV(n+1: n + length(DATA.GEOM.lcav.VER),:));
-            n = n + length(DATA.GEOM.lcav.VER);
-        end
-        if size(AV,1)>n
-            DATA.VENTR.RCAV= (AV(n+1: n + length(DATA.GEOM.rcav.VER),:));
-            n = n + length(DATA.GEOM.rcav.VER);
-        end
-
-        if size(AV,1)>n && isfield(DATA.GEOM,'rlung')
-            DATA.VENTR.RLUNG= (AV(n+1: n + length(DATA.GEOM.rlung.VER),:));
-            n = n + length(DATA.GEOM.rlung.VER);
-        end
-        if size(AV,1)>n && isfield(DATA.GEOM,'llung')
-            DATA.VENTR.LLUNG= (AV(n+1: n + length(DATA.GEOM.llung.VER),:));
-            n = n + length(DATA.GEOM.llung.VER);
-        end
-
-        if isfield(DATA.GEOM,'liver') 
-            DATA.VENTR.LIVER= (AV(n+1: n + length(DATA.GEOM.liver.VER),:));
-            n = n + length(DATA.GEOM.liver.VER);
-        end
-
-        if isfield(DATA.GEOM,'ribcage') 
-            DATA.VENTR.RIBCAGE= (AV(n+1: n + length(DATA.GEOM.ribcage.VER),:));
-            n = n + length(DATA.GEOM.ribcage.VER);
-        end
-        if isfield(DATA.GEOM,'fatpad_1') 
-
-            DATA.VENTR.FATPAD_1= (AV(n+1: n + length(DATA.GEOM.fatpad_1.VER),:));
-            n = n + length(DATA.GEOM.fatpad_1.VER);
-        end
-
-        if isfield(DATA.GEOM,'fatpad_2') 
-
-            DATA.VENTR.FATPAD_1= (AV(n+1: n + length(DATA.GEOM.fatpad_2.VER),:));
-            n = n + length(DATA.GEOM.fatpad_2.VER);
-        end
-        if isfield(DATA.GEOM,'coil') 
-            DATA.VENTR.COIL= (AV(n+1: n + length(DATA.GEOM.coil.VER),:));
-            n = n + length(DATA.GEOM.coil.VER);
-        end
-        
-        if size(AV,1)>n
-            DATA.VENTR.VENTRICLES = (AV(end-length(DATA.GEOM.ventr.VER)+1:end,:));
-        end
+        DATA.VENTR.VEDL = splitEdlMatrix(AV, DATA.GEOM, wct);
     end
-    
-    if size(AA,1) > n
-        n = length(DATA.GEOM.thorax.VER);
-        DATA.ATRIA.THORAX = AA(1:n,:);
-        AA = doWCT(AA,calcAwct(DATA.ATRIA.THORAX,wct));
-        DATA.ATRIA.THORAX = AA(1:n,:);
-        DATA.ATRIA.LCAV= (AA(n+1: n + length(DATA.GEOM.lcav.VER),:));
-        n = n + length(DATA.GEOM.lcav.VER);
+    if ~isempty(ATV)
+        DATA.VENTR.TVEDL = splitEdlMatrix(ATV, DATA.GEOM, wct);
+    end
 
-        DATA.ATRIA.RCAV= (AA(n+1: n + length(DATA.GEOM.rcav.VER),:));
-        n = n + length(DATA.GEOM.rcav.VER);
-        if isfield(DATA.GEOM,'rlung')
-            DATA.ATRIA.RLUNG= (AA(n+1: n + length(DATA.GEOM.rlung.VER),:));
-            n = n + length(DATA.GEOM.rlung.VER);
-        end
-        if isfield(DATA.GEOM,'llung')                    
-            DATA.ATRIA.LLUNG= (AA(n+1: n + length(DATA.GEOM.llung.VER),:));
-            n = n + length(DATA.GEOM.llung.VER);
-        end
-        if isfield(DATA.GEOM,'liver')
-            DATA.VENTR.LIVER= (AV(n+1: n + length(DATA.GEOM.liver.VER),:));
-            n = n + length(DATA.GEOM.liver.VER);
-        end
+    % Keep atrial transfer matrix loading intact without relying on AV variables
+    if ~isempty(AA) && isfield(DATA, 'ATRIA') && isfield(DATA.GEOM, 'atria')
+        n = size(DATA.GEOM.thorax.VER, 1);
+        DATA.ATRIA.THORAX = AA(1:n, :);
+        AA = doWCT(AA, calcAwct(DATA.ATRIA.THORAX, wct));
+        DATA.ATRIA.THORAX = AA(1:n, :);
 
-        if isfield(DATA.GEOM,'ribcage')
-            DATA.ATRIA.RIBCAGE= (AA(n+1: n + length(DATA.GEOM.ribcage.VER),:));
-            n = n + length(DATA.GEOM.ribcage.VER);
+        if size(AA, 1) > n
+            atriaComps = { ...
+                'lcav',     'LCAV'; ...
+                'rcav',     'RCAV'; ...
+                'rlung',    'RLUNG'; ...
+                'llung',    'LLUNG'; ...
+                'liver',    'LIVER'; ...
+                'ribcage',  'RIBCAGE'; ...
+                'fatpad_1', 'FATPAD_1'; ...
+                'fatpad_2', 'FATPAD_2'; ...
+                'coil',     'COIL' ...
+            };
+            for k = 1:size(atriaComps, 1)
+                gField = atriaComps{k, 1};
+                oField = atriaComps{k, 2};
+                if isfield(DATA.GEOM, gField)
+                    nComp = size(DATA.GEOM.(gField).VER, 1);
+                    if n + nComp <= size(AA, 1)
+                        DATA.ATRIA.(oField) = AA(n + 1 : n + nComp, :);
+                        n = n + nComp;
+                    end
+                end
+            end
+
+            nAtria = size(DATA.GEOM.atria.VER, 1);
+            if size(AA, 1) >= n + nAtria
+                DATA.ATRIA.ATRIA = AA(end - nAtria + 1 : end, :);
+            end
         end
-        if isfield(DATA.GEOM,'fatpad_1')
-            DATA.ATRIA.FATPAD_1= (AA(n+1: n + length(DATA.GEOM.fatpad_1.VER),:));
-            n = n + length(DATA.GEOM.fatpad_1.VER);
-        end
-        if isfield(DATA.GEOM,'fatpad_2')
-            DATA.ATRIA.FATPAD_2= (AA(n+1: n + length(DATA.GEOM.fatpad_2.VER),:));
-            n = n + length(DATA.GEOM.fatpad_2.VER);
-        end
-        if isfield(DATA.GEOM,'coil') 
-            DATA.ATRIA.COIL= (AV(n+1: n + length(DATA.GEOM.coil.VER),:));
-            n = n + length(DATA.GEOM.coil.VER);
-        end
-        DATA.ATRIA.ATRIA = (AA(end-length(DATA.GEOM.atria.VER)+1: end,:));
     end
 end
 
+% Compute lead transfer matrices (AMA) for VEDL, TVEDL, and ATRIA
 dd_leads = [dir(fullfile(lead_path, '*.lead')); dir(fullfile(lead_path, '*.leads'))];
 for i = 1:length(dd_leads)
     filepath = fullfile(dd_leads(i).folder, dd_leads(i).name);
-    
+
     ver = loadmat(filepath);
     if isempty(ver)
         continue;
@@ -276,19 +238,22 @@ for i = 1:length(dd_leads)
 
     name = clean_fieldname(dd_leads(i).name, subject);
 
-    [AMA_A, AMA_V] = getAMA(DATA, ver);
-    
-    % Transformacja uzyskanych macierzy 9xN do 12xN
-    AMA_V_12 = convertAMA9to12(AMA_V);
-    
+    [AMA_A, AMA_VEDL, AMA_TVEDL] = getAMA(DATA, ver);
+
     DATA.VENTR.LEADPOS.(name) = ver;
-    DATA.VENTR.AMA.(name) = AMA_V_12;
+
+    if ~isempty(AMA_VEDL)
+        DATA.VENTR.VEDL.AMA.(name) = convertAMA9to12(AMA_VEDL);
+    end
+
+    if ~isempty(AMA_TVEDL)
+        DATA.VENTR.TVEDL.AMA.(name) = convertAMA9to12(AMA_TVEDL);
+    end
 
     if ~isempty(AMA_A) && isfield(DATA, 'ATRIA')
-        AMA_A_12 = convertAMA9to12(AMA_A);
         DATA.ATRIA.LEADPOS.(name) = ver;
-        DATA.ATRIA.AMA.(name) = AMA_A_12;
-    end      
+        DATA.ATRIA.AMA.(name) = convertAMA9to12(AMA_A);
+    end
 end
 
 % load signal info file into a TEMPORARY variable
@@ -586,6 +551,7 @@ function s = removeBaseline(signal)
     s = baselinecor(signal);
 end
 
+%%=======================================================================
 function name = clean_fieldname(filename, subject)
     name = filename;
     name = strrep(name, '.leads', '');
@@ -606,16 +572,18 @@ function name = clean_fieldname(filename, subject)
     name = ['x' name];
 end
 
+%%=======================================================================
 function A = doWCT(Ain,Awct)
-if ~isempty(Ain)
-    A = Ain - ones(size(Ain,1),1) * Awct;
-else
-    A= Ain;
-end
+    if ~isempty(Ain)
+        A = Ain - ones(size(Ain,1),1) * Awct;
+    else
+        A= Ain;
+    end
 end
 
+%%=======================================================================
 function Awct = calcAwct(AthorsoIn,wct)
-Awct = mean(AthorsoIn(wct,:));
+    Awct = mean(AthorsoIn(wct,:));
 end
 
 %%=======================================================================
@@ -689,23 +657,100 @@ end
 
 %%========================================================================
 function [pnt, dhk] = loadtri(fn)
-fid = fopen(fn, 'rt');
-if fid~=-1
-    Npnt = fscanf(fid, '%d', 1);
-    pnt  = fscanf(fid, '%f', [4, Npnt]);
-    pnt  = pnt(2:4,:)';
-    if (~(feof(fid)))
-        [Ndhk, count] = fscanf(fid, '%d', 1);
-        if (count ~= 0)
-            dhk = fscanf(fid, '%d', [4, Ndhk]);
-            dhk = dhk(2:4,:)';
+    fid = fopen(fn, 'rt');
+    if fid~=-1
+        Npnt = fscanf(fid, '%d', 1);
+        pnt  = fscanf(fid, '%f', [4, Npnt]);
+        pnt  = pnt(2:4,:)';
+        if (~(feof(fid)))
+            [Ndhk, count] = fscanf(fid, '%d', 1);
+            if (count ~= 0)
+                dhk = fscanf(fid, '%d', [4, Ndhk]);
+                dhk = dhk(2:4,:)';
+            end
+        else
+            dhk = [];
         end
+        fclose(fid);
     else
-        dhk = [];
+        error(['unable to open file: ' fn]);
     end
-    fclose(fid);
-else
-    error(['unable to open file: ' fn]);
-end
 end
 
+%%========================================================================
+function S = splitEdlMatrix(M, GEOM, wct)
+    % Split a ventricular EDL/TVEDL transfer matrix into compartment fields and apply WCT
+    S = struct();
+    if isempty(M) || ~isfield(GEOM, 'thorax')
+        return;
+    end
+
+    nRows = size(M, 1);
+    nThorax = size(GEOM.thorax.VER, 1);
+
+    if nRows < nThorax
+        warning('Transfer matrix row count (%d) is smaller than thorax vertex count (%d).', nRows, nThorax);
+        return;
+    end
+
+    % Apply Wilson Central Terminal (WCT) reference using thorax potentials
+    thoraxRaw = M(1:nThorax, :);
+    M = doWCT(M, calcAwct(thoraxRaw, wct));
+
+    S.THORAX = M(1:nThorax, :);
+    n = nThorax;
+
+    % Handle thorax-only transfer matrix
+    if nRows == nThorax
+        return;
+    end
+
+    % Check whether the matrix contains only the 4 core compartments (thorax, lcav, rcav, ventricles)
+    nLcav  = 0; if isfield(GEOM, 'lcav'),  nLcav  = size(GEOM.lcav.VER, 1);  end
+    nRcav  = 0; if isfield(GEOM, 'rcav'),  nRcav  = size(GEOM.rcav.VER, 1);  end
+    nVentr = 0; if isfield(GEOM, 'ventr'), nVentr = size(GEOM.ventr.VER, 1); end
+    coreOnly = (nRows == nThorax + nLcav + nRcav + nVentr);
+
+    if isfield(GEOM, 'lcav') && (n + nLcav <= nRows)
+        S.LCAV = M(n + 1 : n + nLcav, :);
+        n = n + nLcav;
+    end
+
+    if isfield(GEOM, 'rcav') && (n + nRcav <= nRows)
+        S.RCAV = M(n + 1 : n + nRcav, :);
+        n = n + nRcav;
+    end
+
+    % Extract optional compartments only if matrix row count exceeds the 4 core compartments
+    if ~coreOnly
+        optComps = { ...
+            'rlung',    'RLUNG'; ...
+            'llung',    'LLUNG'; ...
+            'liver',    'LIVER'; ...
+            'ribcage',  'RIBCAGE'; ...
+            'fatpad_1', 'FATPAD_1'; ...
+            'fatpad_2', 'FATPAD_2'; ...
+            'coil',     'COIL' ...
+        };
+        for k = 1:size(optComps, 1)
+            gField = optComps{k, 1};
+            oField = optComps{k, 2};
+            if isfield(GEOM, gField)
+                nComp = size(GEOM.(gField).VER, 1);
+                if n + nComp <= nRows
+                    S.(oField) = M(n + 1 : n + nComp, :);
+                    n = n + nComp;
+                end
+            end
+        end
+    end
+
+    if isfield(GEOM, 'ventr') && (n + nVentr <= nRows)
+        S.VENTRICLES = M(n + 1 : n + nVentr, :);
+        n = n + nVentr;
+    end
+
+    if n ~= nRows
+        warning('Transfer matrix row count mismatch: assigned %d of %d rows.', n, nRows);
+    end
+end

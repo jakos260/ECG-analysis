@@ -72,11 +72,66 @@ classdef INVERSE_MODEL < handle
             
             obj.INV.lambdamax = 500;
             
+            % Configure EDL source discretization mode ('VEDL' or 'TVEDL')
+            edl_mode = 'VEDL';
+            if isfield(settings, 'edl_mode') && ~isempty(settings.edl_mode)
+                edl_mode = upper(char(settings.edl_mode));
+            end
+            obj.INV.edl_mode = edl_mode;
+
             % Remaining geometry parameters
-            obj.INV.SPECS = GEOM.SPECS;
-            obj.INV.AMA = GEOM.AMA;
-            obj.INV.ATA = obj.INV.AMA' * obj.INV.AMA;
+            obj.INV.SPECS     = GEOM.SPECS;
             obj.INV.RegionIdx = GEOM.RegionIdx;
+
+            n_ver = size(GEOM.VER, 1);
+
+            switch edl_mode
+                case 'TVEDL'
+                    if ~isfield(GEOM, 'AMA_tvedl') || isempty(GEOM.AMA_tvedl)
+                        error('INVERSE_MODEL:MissingTVEDL', ...
+                            'settings.edl_mode is set to TVEDL, but GEOM.AMA_tvedl is missing.');
+                    end
+
+                    ITRI = GEOM.ITRI;
+                    if size(ITRI, 1) == 3 && size(ITRI, 2) ~= 3
+                        ITRI = ITRI';
+                    end
+                    n_tri = size(ITRI, 1);
+
+                    if size(GEOM.AMA_tvedl, 2) ~= n_tri
+                        error('INVERSE_MODEL:TVEDLSizeMismatch', ...
+                            'GEOM.AMA_tvedl has %d columns, expected %d triangles.', ...
+                            size(GEOM.AMA_tvedl, 2), n_tri);
+                    end
+
+                    obj.INV.ITRI    = ITRI;
+                    obj.INV.P_v2t   = sparse(repmat((1:n_tri)', 3, 1), ITRI(:), 1/3, n_tri, n_ver);
+                    obj.INV.AMA_tri = GEOM.AMA_tvedl;
+                    obj.INV.AMA     = GEOM.AMA_tvedl * obj.INV.P_v2t; % Effective [N_leads x N_ver] for Jacobian
+                    obj.log_msg(sprintf('EDL mode: TVEDL (%d triangles -> %d vertices)', n_tri, n_ver));
+
+                case 'VEDL'
+                    if ~isfield(GEOM, 'AMA') || isempty(GEOM.AMA)
+                        error('INVERSE_MODEL:MissingVEDL', ...
+                            'settings.edl_mode is set to VEDL, but GEOM.AMA is missing.');
+                    end
+
+                    if size(GEOM.AMA, 2) ~= n_ver
+                        error('INVERSE_MODEL:VEDLSizeMismatch', ...
+                            'GEOM.AMA has %d columns, expected %d vertices.', ...
+                            size(GEOM.AMA, 2), n_ver);
+                    end
+
+                    obj.INV.AMA     = GEOM.AMA;
+                    obj.INV.AMA_tri = [];
+                    obj.log_msg(sprintf('EDL mode: VEDL (%d vertices)', n_ver));
+
+                otherwise
+                    error('INVERSE_MODEL:InvalidEDLMode', ...
+                        'Unsupported settings.edl_mode "%s". Expected "VEDL" or "TVEDL".', edl_mode);
+            end
+
+            obj.INV.ATA = obj.INV.AMA' * obj.INV.AMA;
             
             if isfield(GEOM, 'LUT')
                 obj.INV.LUT = GEOM.LUT;
@@ -136,7 +191,7 @@ classdef INVERSE_MODEL < handle
                 PLOT_STATE = obj.init_progress_plot();
             end
             
-            % Initial evaluation
+            % Initial evaluation (step 0)
             TST = obj.OptFunc(obj.INV, obj.Optimizer.Params, notchopt, amplopt);
             
             obj.BestRD = TST.rd;
@@ -147,10 +202,16 @@ classdef INVERSE_MODEL < handle
                 PLOT_STATE = obj.update_progress_plot(PLOT_STATE, 0, TST, obj.Optimizer.Params, obj.GEOM.ITRI);
                 obj.plot_ecg_signals(0, obj.INV.PHIREF, TST.PHIA, obj.GEOM.LAY);
             end
-
-            init_simulated_signal = TST.PHIA;
             
-            % Main loop
+            % Initialize dynamic history containers with step 0
+            phia_step = TST.PHIA(1:size(obj.INV.PHIREF, 1), 1:size(obj.INV.PHIREF, 2));
+            COR = corrcoef(phia_step(:), obj.INV.PHIREF(:));
+            
+            signal_history = {phia_step};
+            corr_history   = COR(1, 2);
+            params_history = {obj.Optimizer.Params};
+            
+            % Main optimization loop
             for iter = 1:obj.INV.maxiter
                 if TST.rd <= obj.INV.MINRD
                     obj.log_msg(['Target RD (', num2str(obj.INV.MINRD), ') reached. Stopping.']);
@@ -159,25 +220,34 @@ classdef INVERSE_MODEL < handle
                 
                 [score, TST] = obj.Optimizer.optimize(obj.INV, notchopt, amplopt);
                 
+                if score == 0
+                    obj.log_msg('Optimization stalled, no parameters improved.');
+                    break; 
+                end
+                
                 if TST.rd < obj.BestRD
                     obj.BestRD = TST.rd;
                     obj.BestParams = obj.Optimizer.Params;
                     obj.BestIter = iter;
                 end
                 
+                % Append accepted iteration results to history
+                phia_step = TST.PHIA(1:size(obj.INV.PHIREF, 1), 1:size(obj.INV.PHIREF, 2));
+                COR = corrcoef(phia_step(:), obj.INV.PHIREF(:));
+                
+                signal_history{end+1} = phia_step; %#ok<AGROW>
+                corr_history(end+1)   = COR(1, 2); %#ok<AGROW>
+                params_history{end+1} = obj.Optimizer.Params; %#ok<AGROW>
+                
                 param_means = cellfun(@mean, obj.Optimizer.Params);
-                param_stds = cellfun(@std, obj.Optimizer.Params);
-                msg = sprintf('ITER: %d | RD: %7.4f | Tres: %7.4f | DEP/REP Means: %4.0f %4.0f | DEP/REP Std: %4.0f %4.0f |', iter, TST.rd, TST.tres, param_means, param_stds);
+                param_stds  = cellfun(@std, obj.Optimizer.Params);
+                msg = sprintf('ITER: %d | RD: %7.4f | Tres: %7.4f | Corr: %6.4f | Means: %s | Std: %s |', ...
+                    iter, TST.rd, TST.tres, COR(1, 2), num2str(param_means, '%4.0f '), num2str(param_stds, '%4.0f '));
                 obj.log_msg(msg);
                 
                 if plot_en
                     PLOT_STATE = obj.update_progress_plot(PLOT_STATE, iter, TST, obj.Optimizer.Params, obj.GEOM.ITRI);
                     obj.plot_ecg_signals(iter, obj.INV.PHIREF, TST.PHIA, obj.GEOM.LAY);
-                end
-                
-                if score == 0
-                    obj.log_msg('Optimization stalled, no parameters improved.');
-                    break; 
                 end
             end
             
@@ -188,17 +258,21 @@ classdef INVERSE_MODEL < handle
             TST = obj.OptFunc(obj.INV, obj.BestParams, notchopt, amplopt);
             
             meas = struct();
-            meas.final_params = obj.BestParams;
-            meas.rdfinal = TST.rd;
-            meas.regfinal = TST.reg;
-            meas.tresfinal = TST.tres;
+            meas.final_params   = obj.BestParams;
+            meas.rdfinal        = TST.rd;
+            meas.regfinal       = TST.reg;
+            meas.tresfinal      = TST.tres;
             
-            COR = corrcoef(TST.PHIA, obj.INV.PHIREF);
-            meas.corfinal = COR(2,1);
-            meas.iterfinal = obj.BestIter;
-            meas.simulated_ecg = TST.PHIA;
-
-            meas.simulated_ecg_init = init_simulated_signal;
+            phia_best = TST.PHIA(1:size(obj.INV.PHIREF, 1), 1:size(obj.INV.PHIREF, 2));
+            COR_best  = corrcoef(phia_best(:), obj.INV.PHIREF(:));
+            meas.corfinal       = COR_best(1, 2);
+            meas.iterfinal      = obj.BestIter;
+            meas.simulated_ecg  = phia_best;
+            
+            % Full per-step history (index 1 = initial state, 2..end = iterations)
+            meas.signals    = signal_history;
+            meas.corr       = corr_history;
+            meas.params     = params_history;
             
             obj.log_msg(['Optimization completed. Best achieved RD = ', num2str(meas.rdfinal)]);
         end

@@ -319,31 +319,29 @@ function RESULT = process_subject(DATA, ref_signal_name)
     inv_model   = INVERSE_MODEL(GEOM, param_configs, settings, opt_func);
     inv_results = inv_model.run_optimization();
 
-
-    init_eval = opt_func(inv_model.INV, {init_rep}, struct('pot',[]), struct('pot',[]));
     % =====================================================================
     % COMPILE RESULTS
     % =====================================================================
-    RESULT = struct();
+    num_steps = numel(inv_results.signal_history);
     
-    % RESULT.subject_name = DATA.
+    RESULT = struct();
     RESULT.subject_name = DATA.subject;
     RESULT.signal_name  = ref_signal_name;
     RESULT.lead_name    = lead_system;
     RESULT.VER          = DATA.GEOM.ventr.VER;
     RESULT.TRI          = DATA.GEOM.ventr.ITRI;
-
     RESULT.fixed_dep    = fixed_dep;
-    RESULT.rep_init     = init_rep;
-    RESULT.rep_final    = inv_results.final_params{1};
-
     RESULT.signal_ref   = GEOM.BSM;
-    RESULT.signal_init  = init_eval.PHIA;
-    RESULT.signal_final = inv_results.simulated_ecg;
 
-    RESULT.corr_init    = corrcoef(GEOM.BSM, init_eval.PHIA);
-    RESULT.corr_final   = corrcoef(GEOM.BSM, inv_results.simulated_ecg);
-
-    RESULT.repminmax_init   = [round(min(RESULT.rep_init)),  round(max(RESULT.rep_init))];
-    RESULT.repminmax_final  = [round(min(RESULT.rep_final)), round(max(RESULT.rep_final))];
+    % Dynamic per-step trajectories (index 1 = initial guess, end = last accepted step)
+    RESULT.signal_sim = inv_results.signals;        % 1 x num_steps cell array of [leads x time]
+    RESULT.corr_sim   = inv_results.corr;           % 1 x num_steps double vector (scalar Pearson r)
+    RESULT.rep        = cell(1, num_steps);         % 1 x num_steps cell array of [num_nodes x 1]
+    RESULT.repminmax  = zeros(num_steps, 2);        % num_steps x 2 matrix of [min, max]
+    
+    for k = 1:num_steps
+        rep_k = inv_results.params{k}{1};
+        RESULT.rep{k}          = rep_k;
+        RESULT.repminmax(k, :) = [round(min(rep_k)), round(max(rep_k))];
+    end
 end
