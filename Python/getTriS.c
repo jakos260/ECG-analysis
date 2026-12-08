@@ -27,7 +27,7 @@ PMatrix PCyncComputeECG::getTriS( const PVector & depIn, const PVector & repIn, 
             {
                 if ( t >= tdep0 && t >= tdep1 && t >= tdep2 )
                 {
-                    rowS[t] = t < tdep0 ? 0.0 :1.0;
+                    triangleFraction = triArea;
                 }
                 else if ( t >= tdep0  && t < tdep1 && t < tdep2 )
                 {
